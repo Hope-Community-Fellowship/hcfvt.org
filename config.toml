@@ -19,13 +19,11 @@ googleAnalytics = ""
 
 enableInlineShortcodes = true
 
+# No content uses taxonomies yet. Keep this empty so no empty taxonomy pages are built.
+[taxonomies]
+
 [markup.goldmark.renderer]
   unsafe = true
-
-[taxonomies]
-  tag = "tags"
-  preacher = "preachers"
-  series = "series"
 
 #This theme can generate a multi-level menu.
 #Use weight= to specify the order of menu items, and parent= to create a submenu item.
@@ -34,36 +32,6 @@ enableInlineShortcodes = true
     name = "Home"
     url = "/"
     weight = 1
-  [[menu.main]]
-    name = "What to expect"
-    url = "/whattoexpect"
-    weight = 3
-# Commented out as page is still under construction
-  [[menu.main]]
-    name = "About"
-#    url = "/about"
-    weight = 4
-
-#  [[menu.main]]
-#    name = "About Us"
-#    parent = "About"
-#    url = "/about"
-#    weight = 1
-# [[menu.main]]
-#    name = "Sermon Notes"
-#    parent = "About"
-#    url = "/sermonnotes"
-#    weight = 3
-  [[menu.main]]
-    name = "What We Believe"
-    parent = "About"
-    url = "/whatwebelieve"
-    weight = 4
-
-  [[menu.main]]
-    name = "Mission Statement"
-    url = "/missionstatement"
-    weight = 5
 
   [[menu.main]]
     name = "Good News"
@@ -71,9 +39,24 @@ enableInlineShortcodes = true
     weight = 2
 
   [[menu.main]]
+    name = "What to expect"
+    url = "/whattoexpect"
+    weight = 3
+
+  [[menu.main]]
+    name = "What We Believe"
+    url = "/whatwebelieve"
+    weight = 4
+
+  [[menu.main]]
     name = "Contact Us"
     url = "/contact"
-    weight = 4
+    weight = 5
+
+  [[menu.main]]
+    name = "Mission Statement"
+    url = "/missionstatement"
+    weight = 6
 
 # Paramaters for the whole site
 [params]
@@ -86,30 +69,11 @@ enableInlineShortcodes = true
   bible_version = "ESV" #HCSB, NIV, NLT, ESV, etc.
   instant_page = true
 
-  customCSS = ["example.css"]
-
-  [params.favicon]
-    sml = "/example16.png"
-    med = "/example32.png"
-    #lge = "example96.png"
-
   [params.banner]
     image = "img/banner.jpg"
 
 #  [params.style]
 #    googleFonts = ["Cardo", "Crimson+Text", "Merriweather", "Playfair+Display:400,700", "Roboto+Slab"]
-
-  [params.podcast]
-    title = "Listen to Hope Community Fellowship"
-    summary = "Alpha-Church sermons, talks, messages—podcasted."
-    email = "test@example.com"
-    copyright = "The files in the podcast are in the public domain."
-    image = "img/podcast-cover.jpg"
-    category = "Religion & Spirituality"
-    sub_category = "Christianity"
-    iTunes = "https://itunes.apple.com/us/podcast/tgc-word-of-the-week/id1034013280"
-    feed = "https://www.thegospelcoalition.org/podcasts/word-of-the-week/feed/?feed=podcast"
-    spotify = "https://open.spotify.com/show/1iE3aJkf8fJ2FVTvJGFd4h"
 
   [params.map]
     service = "osm" #"osm" for OpenStreetMaps, "google" for Google Maps, or "mapbox" for Mapbox, see SETUP.md

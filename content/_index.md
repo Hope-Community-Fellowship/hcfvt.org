@@ -61,7 +61,7 @@
     image = "img/biblestudy.jpg"
     title = "Thursday Biblestudy"
     text = "Want more during the week?"
-    url = "/services"
+    url = "whattoexpect#thursday-bible-study"
     button_text="Join us for Thursday evening Bible study!"
 
 [CTA]
