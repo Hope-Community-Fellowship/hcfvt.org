@@ -6,7 +6,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}" />
 		<meta name="theme-color" content="#1E4D3B" />
-		{{ with site.Params.subtitle }}<meta name="description" content="{{ . }}" />{{ end }}
+		{{- $desc := .Description | default site.Params.subtitle -}}
+		{{- $shareTitle := site.Params.title -}}
+		{{- if and .Title (ne .Title site.Params.title) -}}{{ $shareTitle = printf "%s | %s" .Title site.Params.title }}{{- end -}}
+		{{- $shareImage := "img/share.jpg" | absURL -}}
+		<meta name="description" content="{{ $desc }}" />
 		{{ with site.Params.Author.name }}<meta name="author" content="{{ . }}" />{{ end }}
 		<meta name="keywords" content="
 			{{- if .IsHome -}}
@@ -29,11 +33,21 @@
 		{{ with site.Params.Podcast.itunes }}
 			<meta name="apple-itunes-app" content="app-id={{ replaceRE "https\\:\\/\\/itunes\\.apple\\.com\\/[a-z]{2}\\/podcast\\/[a-z\\-]*\\/id(\\d{10}).*" "$1" . }}" />
 		{{ end }}
-		{{ template "_internal/opengraph.html" . }}
-		{{ template "_internal/twitter_cards.html" . }}
-
-		{{- $css := hugo.Data.libs.css -}}
-		{{ if .IsPage }}{{ printf "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/plyr/%s/plyr.min.css\" integrity=\"%s\" crossorigin=\"anonymous\">" $css.plyr.version $css.plyr.integrity | safeHTML }}{{ end }}
+		<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+		<meta property="og:site_name" content="{{ site.Title }}" />
+		<meta property="og:title" content="{{ $shareTitle }}" />
+		<meta property="og:description" content="{{ $desc }}" />
+		<meta property="og:url" content="{{ .Permalink }}" />
+		<meta property="og:locale" content="{{ replace (site.Params.languageCode | default "en") "-" "_" }}" />
+		<meta property="og:image" content="{{ $shareImage }}" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="An open Bible beside a mug on a table" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="{{ $shareTitle }}" />
+		<meta name="twitter:description" content="{{ $desc }}" />
+		<meta name="twitter:image" content="{{ $shareImage }}" />
+		<meta name="twitter:image:alt" content="An open Bible beside a mug on a table" />
 
 		{{ $opts := dict "minify" true }}
 		{{ $style := resources.Get "css/main.css" | resources.ExecuteAsTemplate "style.main.css" . | css.Build $opts }}
@@ -41,10 +55,5 @@
 		<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" media="screen" crossorigin="anonymous" />
 		{{- range site.Params.customCSS -}}
 			<link rel="stylesheet" href="{{ . | absURL }}">
-		{{- end -}}
-		{{- if isset site.Params.Map "service"  -}}
-			{{- if (or ( eq .Page.Section "locations" ) ( or .IsHome ( .Page.HasShortcode "map" ) ) ) -}}
-				{{ partial "map-resources.html" }}
-			{{- end -}}
 		{{- end -}}
 	</head>

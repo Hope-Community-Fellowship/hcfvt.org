@@ -19,6 +19,37 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  // Build the slide-out menu from the main menu links.
+  function buildPanel() {
+    if (document.getElementById('navPanel')) return;
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var panel = document.createElement('div');
+    panel.id = 'navPanel';
+    var list = document.createElement('nav');
+    list.setAttribute('aria-label', 'Menu');
+    nav.querySelectorAll('a').forEach(function (source) {
+      var lists = 0;
+      for (var node = source.parentNode; node && node !== nav; node = node.parentNode) {
+        if (node.tagName === 'UL') lists++;
+      }
+      var depth = Math.max(0, lists - 1);
+      var link = document.createElement('a');
+      link.className = 'link depth-' + depth;
+      var href = source.getAttribute('href');
+      if (href) link.setAttribute('href', href);
+      var indent = document.createElement('span');
+      indent.className = 'indent-' + depth;
+      link.appendChild(indent);
+      link.appendChild(document.createTextNode(source.textContent.trim()));
+      list.appendChild(link);
+    });
+    panel.appendChild(list);
+    document.body.appendChild(panel);
+  }
+
+  buildPanel();
+
   function isOpen() {
     return document.body.classList.contains('navPanel-visible');
   }
@@ -130,17 +161,27 @@
     closeMenu(false);
   }, true);
 
-  // Keep the state in sync when the theme's panel code opens or closes the menu.
-  new MutationObserver(function () {
-    sync(false);
-  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // Close the menu when the user swipes left on the open panel.
+  var touchX = null;
+  var touchY = null;
+  var panel = getPanel();
+  if (panel) {
+    panel.addEventListener('touchstart', function (event) {
+      var touch = event.touches[0];
+      touchX = touch.clientX;
+      touchY = touch.clientY;
+    }, { passive: true });
+    panel.addEventListener('touchend', function (event) {
+      if (!isOpen() || touchX === null) return;
+      var touch = event.changedTouches[0];
+      var diffX = touchX - touch.clientX;
+      var diffY = Math.abs(touchY - touch.clientY);
+      touchX = null;
+      if (diffX > 50 && diffY < 20) closeMenu(true);
+    }, { passive: true });
+  }
 
-  // Set the first state after the theme has created #navPanel.
-  document.addEventListener('DOMContentLoaded', function () {
-    sync(false);
-  });
-  window.addEventListener('load', function () {
-    sync(false);
-  });
+  // Set the first state now that the panel exists.
+  sync(false);
 })();
 </script>

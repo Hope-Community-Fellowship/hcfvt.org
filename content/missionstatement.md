@@ -1,5 +1,6 @@
 ---
 title: "Mission Statement"
+description: "Hope Community Fellowship's mission: bring people to Jesus and help them grow in Christlike maturity, ministry, and life mission."
 images: [img/globe_optimized.jpg]
 ---
 

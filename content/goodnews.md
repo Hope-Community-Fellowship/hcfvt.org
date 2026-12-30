@@ -1,5 +1,6 @@
 ---
 title: "Good News"
+description: "God's plan of salvation: admit you are a sinner, believe in Jesus, and confess Him as Savior. Call or email Pastor Jeff Kauffman for help."
 images: [img/openbible_optimized.jpg]
 draft: false
 ---
@@ -23,5 +24,5 @@ Finally, CONFESS Jesus as your Savior.  Romans 10:9 says
 
 Having realized your sinfulness, placed your faith in Christ, you enter into a relationship with Jesus that will impact every area of your life as you grow with Him.
 
-If we can help you in making this important decision, or answer questions, please call 802. 349. 9380,
-or email us at hcfpastor@yahoo.com
+If we can help you in making this important decision, or answer questions, please call [(802) 349-9380](tel:+18023499380),
+or email us at [hcfpastor@yahoo.com](mailto:hcfpastor@yahoo.com)

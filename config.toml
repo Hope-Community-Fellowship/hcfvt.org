@@ -13,8 +13,11 @@ rssLimit = 5
   path = 'page'
 
 enableEmoji = true
-
 enableInlineShortcodes = true
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS", "robots"]
 
 # No content uses taxonomies yet. Keep this empty so no empty taxonomy pages are built.
 [taxonomies]
@@ -61,7 +64,7 @@ enableInlineShortcodes = true
   subtitle = "Holding forth the faith that is founded in the facts."
   Author.name = "David McClellan"
   keywords = ["Hope Community Fellowship", "Addison", "Vermont", "church", "Bible"]
-  languageCode = "en" # For accessibility this needs to be set. You can find all language codes at https://www.w3schools.com/tags/ref_language_codes.asp
+  languageCode = "en-US" # For accessibility this needs to be set. You can find all language codes at https://www.w3schools.com/tags/ref_language_codes.asp
   bible_popups = "faithlife" #faithlife, blb
   bible_version = "ESV" #HCSB, NIV, NLT, ESV, etc.
   instant_page = true
@@ -73,11 +76,9 @@ enableInlineShortcodes = true
 #  [params.style]
 #    googleFonts = ["Cardo", "Crimson+Text", "Merriweather", "Playfair+Display:400,700", "Roboto+Slab"]
 
-  [params.map]
-    service = "osm" #"osm" for OpenStreetMaps, "google" for Google Maps, or "mapbox" for Mapbox, see SETUP.md
-    latitude = "44.0880004"
-    longitude = "-73.3049052"
-    zoom = "16"
+  [params.contact]
+    phone = "(802) 349-9380"
+    mail = "hcfpastor@yahoo.com"
 
     [params.footer]
       copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"

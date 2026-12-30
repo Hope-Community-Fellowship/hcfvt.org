@@ -1,4 +1,6 @@
 +++
+description = "Hope Community Fellowship meets Sundays at 10AM at the Addison Community Center in Addison, Vermont. All are welcome."
+
 [banner]
   [[banner.button]]
       url = "whattoexpect"
@@ -58,6 +60,7 @@
     text = "A church for the family. We offer children's ministry during our Sunday service."
 
 [CTA]
+  enable = true
   heading = "Get in touch!"
   message = "We'd love to hear from you."
 +++

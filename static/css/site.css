@@ -651,21 +651,158 @@ body.home #main > .box.special:not(.features) header.major a {
   font-weight: 600;
 }
 
-body.home #main .map {
-  height: 300px;
+.map-panel {
+  margin: 0;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: #E9E6DF;
-  overflow: hidden;
-  z-index: 1;
 }
 
-.leaflet-container {
-  font-family: var(--font-body);
+.map-link {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
-.leaflet-container a {
-  color: #2E6B52;
+.map-link:hover {
+  color: inherit;
+}
+
+.map-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1022 / 600;
+  object-fit: cover;
+}
+
+.map-link .map-cta {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  background: var(--pine);
+  border-radius: 999px;
+  box-shadow: 0 12px 22px -14px rgba(20, 45, 35, 0.8);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s ease;
+}
+
+.map-link .map-cta::after {
+  content: "\2197";
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.map-link:hover .map-cta,
+.map-link:focus-visible .map-cta {
+  background: var(--pine-dark);
+}
+
+.map-credit {
+  margin: 0;
+  padding: 7px 14px 8px;
+  background: #F4EFE7;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.map-credit a {
+  color: var(--muted);
+}
+
+.map-credit a:hover {
+  color: var(--pine);
+}
+
+/* --------------------------------------------------------------------------
+   Home page: Get in touch band
+   -------------------------------------------------------------------------- */
+
+#cta {
+  background: var(--blush);
+  border-top: 1px solid var(--blush-line);
+  color: var(--body);
+  padding: 56px 24px 60px;
+  text-align: center;
+}
+
+#cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--pine);
+  margin: 0;
+}
+
+#cta h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: var(--terracotta);
+  opacity: 0.9;
+}
+
+#cta > p {
+  margin: 18px 0 0 0;
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.cta-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 0 0;
+  padding: 0;
+}
+
+#cta .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  line-height: 1;
+  padding: 0 26px;
+  background: var(--pine);
+  color: #FFFFFF !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#cta .button:hover {
+  background: var(--pine-dark);
+  color: #FFFFFF !important;
+}
+
+#cta .button.cta-email {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--pine);
+  color: var(--pine) !important;
+}
+
+#cta .button.cta-email:hover {
+  background: var(--pine-soft);
+  box-shadow: inset 0 0 0 1.5px var(--pine);
+  color: var(--pine) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1257,8 +1394,8 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
     padding: 28px 24px !important;
   }
 
-  body.home #main .map {
-    height: 260px;
+  .map-link img {
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -1564,9 +1701,30 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
     gap: 20px;
   }
 
-  body.home #main .map {
-    height: 230px;
-    border-radius: 14px;
+  .map-panel {
+    border-radius: 16px;
+  }
+
+  .map-link .map-cta {
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  #cta {
+    padding: 44px 20px 48px;
+  }
+
+  .cta-contact {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #cta .button {
+    width: 100%;
+    max-width: 300px;
   }
 
   body.home #main > .box.features {
@@ -1761,6 +1919,22 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   #header nav > ul > li a:focus-visible,
   #navPanel .link:focus-visible,
   #navPanel .link.is-current.depth-0:focus-visible {
+    outline: 3px solid CanvasText !important;
+    outline-offset: 3px !important;
+  }
+
+  #cta .button,
+  #cta .button.cta-email,
+  .map-link .map-cta {
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    box-shadow: none !important;
+    outline: 2px solid ButtonText !important;
+    outline-offset: -2px !important;
+  }
+
+  #cta .button:focus-visible,
+  .map-link:focus-visible {
     outline: 3px solid CanvasText !important;
     outline-offset: 3px !important;
   }

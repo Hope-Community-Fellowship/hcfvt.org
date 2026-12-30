@@ -1,5 +1,6 @@
 ---
 title: "What to expect on your first visit"
+description: "Plan your first visit to Hope Community Fellowship: Sunday worship at 10AM, Bible teaching, children's ministry, and directions to Addison Community Center."
 ---
 
 ## First time? We're glad to help!

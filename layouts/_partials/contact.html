@@ -1,0 +1,11 @@
+<!-- layouts/_partials/contact.html -->
+{{ if or .Site.Params.contact.phone .Site.Params.contact.mail }}
+<div class="cta-contact">
+  {{ with .Site.Params.contact.phone }}
+  <a class="button cta-phone" href="tel:+1{{ replaceRE "[^0-9]" "" . }}"><i class="fa-solid fa-phone" aria-hidden="true"></i>{{ . }}</a>
+  {{ end }}
+  {{ with .Site.Params.contact.mail }}
+  <a class="button cta-email" href="mailto:{{ . }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ . }}</a>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,5 +1,6 @@
 ---
 title: "What We Believe"
+description: "What Hope Community Fellowship believes: the Bible is God's inspired Word, salvation through faith in Jesus, and the church's mission."
 images: [img/mountaincross_optimized.jpg]
 ---
 

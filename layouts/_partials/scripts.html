@@ -1,0 +1,36 @@
+<!-- layouts/_partials/scripts.html -->
+{{ $js := hugo.Data.libs.js }}
+{{ if isset site.Params "bible_popups" }}
+  {{ $ver := "ESV"}}
+  {{ with .Site.Params.bible_version }}{{ $ver = . }}{{ end }}
+  {{ if (eq .Site.Params.bible_popups "faithlife") }}
+    <script>
+    	var refTagger = {
+    		settings: {
+    			bibleVersion: "{{ $ver }}",
+    			roundCorners: true,
+    			socialSharing: []
+    		}
+    	};
+    	(function(d, t) {
+    		var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+    		g.src = "//api.reftagger.com/v2/RefTagger.js";
+    		s.parentNode.insertBefore(g, s);
+    	}(document, "script"));
+    </script>
+  {{ else if (eq .Site.Params.bible_popups "blb") }}
+    <script src="//www.blueletterbible.org/assets/scripts/blbToolTip/BLB_ScriptTagger-min.js"></script>
+    <script>
+        BLB.Tagger.Translation = '{{ $ver }}';
+        BLB.Tagger.HyperLinks = 'none'; // 'all', 'none', 'hover'
+        BLB.Tagger.HideTanslationAbbrev = false;
+        BLB.Tagger.TargetNewWindow = true;
+        BLB.Tagger.Style = 'par'; // 'line' or 'par'
+        BLB.Tagger.NoSearchTagNames = ''; // HTML element list
+        BLB.Tagger.NoSearchClassNames = 'noTag doNotTag'; // CSS class list
+      </script>
+  {{ end }}
+{{ end }}
+{{ if .Site.Params.instant_page }}{{ printf "<script src=\"https://instant.page/%s\" type=\"module\" defer integrity=\"%s\" crossorigin=\"anonymous\"></script>" $js.instantpage.version $js.instantpage.integrity | safeHTML }}{{ end }}
+</body>
+</html>
