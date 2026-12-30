@@ -50,7 +50,12 @@
 		<meta name="twitter:image:alt" content="An open Bible beside a mug on a table" />
 
 		{{ $opts := dict "minify" true }}
-		{{ $style := resources.Get "css/main.css" | resources.ExecuteAsTemplate "style.main.css" . | css.Build $opts }}
+		{{/* The theme CSS hard-codes a Google Fonts import for "Source Sans Pro".
+		     The site uses self-hosted Source Sans 3 in site.css, so drop that one
+		     import and keep the rest of the theme CSS and any googleFonts setting. */}}
+		{{ $rawCss := resources.Get "css/main.css" }}
+		{{ $themeCss := $rawCss.Content | replaceRE `(?m)^[ \t]*@import url\("https://fonts\.googleapis\.com/css\?family=Source\+Sans\+Pro:[^"]*"\);\r?\n?` "" }}
+		{{ $style := resources.FromString "css/main.css" $themeCss | resources.ExecuteAsTemplate "style.main.css" . | css.Build $opts }}
 
 		<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" media="screen" crossorigin="anonymous" />
 		{{- range site.Params.customCSS -}}
