@@ -28,11 +28,42 @@
   }
 
   var wasOpen = false;
+  var currentMarked = false;
+
+  // Return the path of a link, or null when it is missing or not valid.
+  function safePath(href) {
+    if (!href) return null;
+    try {
+      return new URL(href, window.location.href).pathname;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Mark the panel link that points to the current page. Page identity does
+  // not change during a visit, so this runs once after the panel exists.
+  function markCurrent() {
+    var panel = getPanel();
+    if (!panel) return;
+    var current = document.querySelector('#nav a[aria-current="page"]');
+    var currentPath = current ? safePath(current.getAttribute('href')) : null;
+    panel.querySelectorAll('.link').forEach(function (link) {
+      var isCurrent = currentPath !== null && safePath(link.getAttribute('href')) === currentPath;
+      link.classList.toggle('is-current', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    currentMarked = true;
+  }
 
   // One place sets the state of the page, the panel, and the menu button.
   function sync(returnFocus) {
     var open = isOpen();
     var panel = getPanel();
+    if (!currentMarked) markCurrent();
 
     if (panel) {
       panel.inert = !open;

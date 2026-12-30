@@ -336,13 +336,8 @@ body.landing #page-wrapper {
   color: var(--pine);
 }
 
-#header nav > ul > li.active a,
-#header nav > ul > li.active a:not(.button),
-#header.alt nav > ul > li.active a:not(.button) {
-  background: var(--pine-soft);
-  color: var(--pine);
-}
-
+/* Visitor button: outlined pill on every page where it is not the current
+   page. Solid pine is kept for the current page only. */
 #header nav > ul > li.nav-cta {
   margin-left: 10px;
 }
@@ -351,16 +346,39 @@ body.landing #page-wrapper {
 #header nav > ul > li.nav-cta a:not(.button),
 #header.alt nav > ul > li.nav-cta a:not(.button) {
   padding: 12px 22px;
-  background: var(--pine);
-  color: #FFFFFF !important;
-  box-shadow: 0 12px 22px -14px rgba(30, 77, 59, 0.65);
+  background: transparent;
+  color: var(--pine);
+  box-shadow: inset 0 0 0 1.5px var(--pine);
 }
 
 #header nav > ul > li.nav-cta a:hover,
 #header nav > ul > li.nav-cta a:not(.button):hover,
 #header.alt nav > ul > li.nav-cta a:not(.button):hover {
+  background: var(--pine-soft);
+  color: var(--pine);
+}
+
+/* Current page: solid pine pill, including when the current page is the
+   visitor button. */
+#header nav > ul > li.active a,
+#header nav > ul > li.active a:not(.button),
+#header.alt nav > ul > li.active a:not(.button),
+#header nav > ul > li.active.nav-cta a,
+#header nav > ul > li.active.nav-cta a:not(.button),
+#header.alt nav > ul > li.active.nav-cta a:not(.button) {
+  background: var(--pine);
+  color: #FFFFFF;
+  box-shadow: 0 12px 22px -14px rgba(30, 77, 59, 0.65);
+}
+
+#header nav > ul > li.active a:hover,
+#header nav > ul > li.active a:not(.button):hover,
+#header.alt nav > ul > li.active a:not(.button):hover,
+#header nav > ul > li.active.nav-cta a:hover,
+#header nav > ul > li.active.nav-cta a:not(.button):hover,
+#header.alt nav > ul > li.active.nav-cta a:not(.button):hover {
   background: var(--pine-dark);
-  color: #FFFFFF !important;
+  color: #FFFFFF;
 }
 
 /* Theme scroll states are not used in this design. Keep the bar solid. */
@@ -1419,18 +1437,34 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
     background: var(--pine-soft);
   }
 
+  /* Visitor button in the panel: outlined pill. Solid pine marks the current
+     page only, the same as in the desktop menu. */
   #navPanel .link[href*="whattoexpect"] {
     height: 48px;
     margin: 12px 16px 6px 16px;
-    background: var(--pine);
+    background: transparent;
     border-radius: 999px;
-    color: #FFFFFF !important;
+    box-shadow: inset 0 0 0 1.5px var(--pine);
+    color: var(--pine) !important;
     line-height: 48px;
     text-align: center;
   }
 
   #navPanel .link[href*="whattoexpect"]:hover {
+    background: var(--pine-soft);
+    color: var(--pine) !important;
+  }
+
+  #navPanel .link.is-current,
+  #navPanel .link.is-current.depth-0 {
+    background: var(--pine);
+    box-shadow: none;
+    color: #FFFFFF !important;
+  }
+
+  #navPanel .link.is-current:hover {
     background: var(--pine-dark);
+    color: #FFFFFF !important;
   }
 
   body:not(.landing) #main.container,
@@ -1442,6 +1476,7 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   body.home #main {
     padding: 16px 0 52px;
   }
+}
 
 /* --------------------------------------------------------------------------
    Responsive: phones and small tablets
@@ -1681,5 +1716,52 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Forced colors (Windows High Contrast): keep the current page and the
+   visitor button distinct with system colors and visible outlines.
+   -------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  #header nav > ul > li.nav-cta a {
+    background: Canvas !important;
+    color: ButtonText !important;
+    box-shadow: none !important;
+    outline: 2px solid ButtonText !important;
+    outline-offset: -2px !important;
+  }
+
+  #header nav > ul > li.active a {
+    background: Highlight !important;
+    color: HighlightText !important;
+    box-shadow: none !important;
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px !important;
+  }
+
+  #navPanel .link[href*="whattoexpect"] {
+    background: Canvas !important;
+    color: ButtonText !important;
+    box-shadow: none !important;
+    outline: 2px solid ButtonText !important;
+    outline-offset: -2px !important;
+  }
+
+  #navPanel .link.is-current,
+  #navPanel .link.is-current.depth-0 {
+    background: Highlight !important;
+    color: HighlightText !important;
+    box-shadow: none !important;
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px !important;
+  }
+
+  #header nav > ul > li a:focus-visible,
+  #navPanel .link:focus-visible,
+  #navPanel .link.is-current.depth-0:focus-visible {
+    outline: 3px solid CanvasText !important;
+    outline-offset: 3px !important;
   }
 }
