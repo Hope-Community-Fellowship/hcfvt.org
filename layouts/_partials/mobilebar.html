@@ -1,0 +1,115 @@
+<!-- Mobile top bar (shown at 840px and below). It sits outside #page-wrapper
+     so the slide-out menu does not move it. -->
+<div id="mobile-bar">
+  <a class="mobile-brand" href="{{ site.Home.RelPermalink }}">
+    <span class="brand-mark" aria-hidden="true">H</span>
+    <span class="mobile-brand-text">{{ site.Params.title }}</span>
+  </a>
+  <a class="mobile-toggle" href="#navPanel" aria-label="Menu" aria-controls="navPanel" aria-expanded="false"><span aria-hidden="true"></span></a>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('mobile-bar');
+  if (!bar) return;
+  var toggle = bar.querySelector('.mobile-toggle');
+  var page = document.getElementById('page-wrapper');
+
+  // Keep the bar first in the tab order: it is the mobile header.
+  if (document.body.firstChild !== bar) {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  function isOpen() {
+    return document.body.classList.contains('navPanel-visible');
+  }
+
+  function getPanel() {
+    return document.getElementById('navPanel');
+  }
+
+  var wasOpen = false;
+
+  // One place sets the state of the page, the panel, and the menu button.
+  function sync(returnFocus) {
+    var open = isOpen();
+    var panel = getPanel();
+
+    if (panel) {
+      panel.inert = !open;
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    if (page) {
+      page.inert = open;
+      if (open) {
+        page.setAttribute('aria-hidden', 'true');
+      } else {
+        page.removeAttribute('aria-hidden');
+      }
+    }
+
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (wasOpen && !open) {
+      var active = document.activeElement;
+      var focusWasInside = !active || active === document.body || (panel && panel.contains(active));
+      if (returnFocus || focusWasInside) {
+        if (toggle) toggle.focus({ preventScroll: true });
+      }
+    }
+
+    wasOpen = open;
+  }
+
+  function openMenu() {
+    document.body.classList.add('navPanel-visible');
+    sync(false);
+  }
+
+  function closeMenu(returnFocus) {
+    document.body.classList.remove('navPanel-visible');
+    sync(returnFocus);
+  }
+
+  if (toggle) {
+    // Own the toggle: open when closed, close when open.
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (isOpen()) {
+        closeMenu(true);
+      } else {
+        openMenu();
+      }
+    }, true);
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && isOpen()) {
+      closeMenu(true);
+    }
+  });
+
+  // Close when the user taps or clicks outside the panel and the menu button.
+  document.addEventListener('click', function (event) {
+    if (!isOpen()) return;
+    if (event.target.closest && (event.target.closest('#navPanel') || event.target.closest('.mobile-toggle'))) return;
+    closeMenu(false);
+  }, true);
+
+  // Keep the state in sync when the theme's panel code opens or closes the menu.
+  new MutationObserver(function () {
+    sync(false);
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // Set the first state after the theme has created #navPanel.
+  document.addEventListener('DOMContentLoaded', function () {
+    sync(false);
+  });
+  window.addEventListener('load', function () {
+    sync(false);
+  });
+})();
+</script>

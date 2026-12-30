@@ -1,0 +1,26 @@
+{{ "<!-- Footer -->" | safeHTML}}
+  <footer id="footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="{{ site.Home.RelPermalink }}">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="footer-brand-text">{{ site.Params.title }}</span>
+      </a>
+      {{ with site.Params.subtitle }}<p class="footer-tagline">{{ . }}</p>{{ end }}
+      <ul class="icons">
+        {{ range .Site.Params.links }}
+        {{ $pack := or .icon_pack "fa" }}
+          <li>
+            <a href="{{ .link | safeURL }}" target="_blank" rel="noopener" aria-label="{{ .service }}"><i class="icon {{ $pack }} {{ .icon }}"><span class="label">{{ .service }}</span></i></a>
+          </li>
+        {{ end }} {{/* range */}}
+      </ul>
+      <ul class="copyright">
+        {{- range .Site.Params.Footer.copyright -}}
+        <li>{{ . | markdownify }}</li>
+        {{- end -}}
+      </ul>
+    </div>
+  </footer>
+
+</div>
+{{ partial "mobilebar" . }}

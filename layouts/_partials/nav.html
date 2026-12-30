@@ -1,0 +1,56 @@
+<!-- layouts/_partials/nav.html -->
+<body class="{{ if .IsHome }}landing home{{ else }}page-{{ with .File }}{{ .ContentBaseName }}{{ else }}inner{{ end }}{{ end }}">
+  <div id="page-wrapper">
+    <header id="header"{{ if .IsHome }} class="alt"{{ end }}>
+      <h1>
+        <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.title }}">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-text">
+            <span class="brand-name">Hope</span>
+            <span class="brand-sub">Community Fellowship</span>
+          </span>
+        </a>
+      </h1>
+
+      <nav id="nav" aria-label="Main menu">
+        <ul>
+          {{ $current := strings.TrimSuffix "/" .RelPermalink }}
+          {{ range .Site.Menus.main }}
+            {{ if .HasChildren }}
+                {{ $target := strings.TrimSuffix "/" (.URL | relURL) }}
+                <li{{ if eq $target $current }} class="active"{{ end }}>
+                    <a href="{{ .URL | relURL }}"><i class="fas fa-angle-down"></i>
+                        {{ .Name }}
+                    </a>
+                    <ul>
+                      {{ range .Children }}
+                          {{ if .HasChildren }}
+                            <li>
+                              <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+                              <ul>
+                              {{ range .Children }}
+                                <li><a href="{{ .URL |relURL }}">{{ .Name }}</a></li>
+                              {{ end }}
+                              </ul>
+                            </li>
+                          {{ else }}
+                            <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+                          {{ end }}
+                      {{ end }}
+                    </ul>
+                  </li>
+            {{ else }}
+                {{ $target := strings.TrimSuffix "/" (.URL | relURL) }}
+                {{ $isActive := eq $target $current }}
+                {{ $isCta := in .URL "whattoexpect" }}
+                <li class="{{ if $isActive }}active {{ end }}{{ if $isCta }}nav-cta{{ end }}">
+                    <a href="{{ .URL | relURL }}"{{ if $isActive }} aria-current="page"{{ end }}>
+                        {{ .Pre }} {{ .Name }}
+                    </a>
+                </li>
+            {{ end }}
+        {{ end }}
+        </ul>
+      </nav>
+    </header>
+

@@ -1,0 +1,22 @@
+<!-- layouts/_partials/banner.html -->
+<section id="banner">
+  <div class="banner-inner">
+    <div class="banner-copy">
+      <h2>{{ .Site.Params.title }}</h2>
+      <p class="banner-sub">{{ .Site.Params.subtitle }}</p>
+      {{ with .Params.Banner.button }}
+      <ul class="actions special">
+        {{ range . }}
+          {{ $href := .url }}
+          {{ if not (or (strings.HasPrefix $href "http") (strings.HasPrefix $href "mailto:") (strings.HasPrefix $href "tel:") (strings.HasPrefix $href "#")) }}{{ $href = $href | relURL }}{{ end }}
+          <li><a href="{{ $href }}" class="button {{ .type }}">{{ .text }}</a></li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+    <div class="banner-media">
+      {{ $bannerImg := .Site.Params.banner.image | default "img/banner_optimized.jpg" }}
+      <img src="{{ $bannerImg | relURL }}" width="1920" height="1280" alt="" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>

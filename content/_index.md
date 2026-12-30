@@ -1,13 +1,13 @@
 +++
 [banner]
   [[banner.button]]
-      url = "contact"
-      text = "Get in touch"
+      url = "whattoexpect"
+      text = "What to expect"
       type = "primary"
 
   [[banner.button]]
-      url = "#feature-icons"
-      text = "Find out more"
+      url = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491"
+      text = "Directions"
 
 #Details for the box below the banner
 [services]
