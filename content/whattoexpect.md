@@ -4,7 +4,7 @@ title: "What to expect on your first visit"
 
 ## First time? We're glad to help!
 
-Hope meets on Sunday mornings at the Kauffman's house in Addison Vermont. Most days when the weather is nice, we meet outside in the front yard. Park where you can. If the grass looks safe, go for it!
+Hope meets on Sunday mornings at the Kauffmans' house in Addison Vermont. Most days when the weather is nice, we meet outside in the front yard. Park where you can. If the grass looks safe, go for it!
 
 Please be sure to bring a lawn chair of some sort. If you forget for whatever reason, we do have some chairs for you to sit in, it's okay!
 
