@@ -1,0 +1,275 @@
+# Hope Community Fellowship website
+
+Static website for Hope Community Fellowship in Addison, Vermont. Built with
+[Hugo](https://gohugo.io/) and deployed with GitHub Actions to GitHub Pages.
+This README is for developers and maintainers.
+
+- Live site: <https://hope-community-fellowship.github.io/hopecommunityfellowship.org/>
+- Custom domain: `hopecommunityfellowship.org` (not connected yet; see
+  [Custom domain and canonical link](#custom-domain-and-canonical-link))
+
+## Stack
+
+- **Hugo 0.173.2 extended**, pinned in `.github/workflows/gh-pages.yml`. There
+  is no Node/npm build.
+- **Theme:** [`alpha-church`](https://github.com/funkydan2/alpha-church) in
+  `themes/alpha-church` (git submodule). Do not edit the theme. Override
+  templates in `layouts/` and styles in `static/css/site.css`.
+- **Hosting:** GitHub Pages via GitHub Actions.
+- **Assets:** self-hosted fonts, a Font Awesome subset, and no third-party
+  scripts or Google Fonts.
+
+## Quick start
+
+```bash
+git clone --recurse-submodules https://github.com/Hope-Community-Fellowship/hopecommunityfellowship.org.git
+cd hopecommunityfellowship.org
+hugo server
+```
+
+Open <http://localhost:1313/>. If you cloned without submodules, run
+`git submodule update --init --recursive` first. Use Hugo extended 0.173.2.
+
+`hugo server` builds with `http://localhost:1313/` as the base URL, so the
+canonical link and `og:url` point there locally. That is expected.
+
+Production-like build (same base URL that GitHub Pages uses today):
+
+```bash
+hugo --minify --baseURL "https://hope-community-fellowship.github.io/hopecommunityfellowship.org/" --destination public
+```
+
+The workflow builds with `--baseURL "${{ steps.pages.outputs.base_url }}/"`, so
+links, the canonical link, and `og:url` match the address where Pages serves
+the site. Hugo caches generated files in `resources/`; `resources/`, `public/`,
+and `.hugo_build.lock` are gitignored. There is no test suite. The basic check
+is that `hugo` finishes without warnings or errors, then review the pages in a
+browser.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `config.toml` | Site settings: menu, contact details, footer text, banner image, social links, custom CSS list. |
+| `content/` | Page text and front matter. `_index.md` drives the home page; every other `.md` file is one page. |
+| `layouts/` | Project overrides of theme templates; see [Templates and layout overrides](#templates-and-layout-overrides). |
+| `assets/img/` | Source photos. Hugo resizes and converts them to WebP at build time. |
+| `static/img/` | Files copied as-is. |
+| `static/css/` | `icons.css` (Font Awesome subset) and `site.css` (site design). |
+| `static/fonts/` | Self-hosted text fonts, subset icon fonts, and license files. |
+| `themes/alpha-church/` | Upstream theme submodule. Leave it unmodified. |
+| `.github/workflows/gh-pages.yml` | Build and deploy workflow. |
+| `LICENSE` | License terms. |
+
+## Templates and layout overrides
+
+Hugo picks a file in `layouts/` before the same file in the theme:
+
+- `layouts/baseof.html` - wraps inner page content in
+  `<main id="main-content" tabindex="-1">`, then adds the footer and scripts.
+- `layouts/index.html` - home page: banner, "Church on Sunday" card (static map
+  and Google Maps link), feature cards, feature image, "Get in touch!" call to
+  action. It bypasses `baseof.html`, so it has its own `<main>` wrapper.
+- `layouts/single.html` - copy of the theme single page, changed for `.Title`
+  and the responsive `<picture>` featured image.
+- `layouts/404.html` - 404 content. Its home link uses `site.Home.RelPermalink`
+  instead of a hard-coded `/`, so it works under the Pages subpath.
+- `layouts/robots.txt` - allows crawlers and points to `sitemap.xml`.
+- `layouts/_partials/header.html` - `<head>`: title, description, canonical
+  link, Open Graph/Twitter tags, favicon. It strips the theme CSS's Google Fonts
+  and Font Awesome `@import` lines, builds the minified theme CSS with Hugo
+  Pipes, and loads `params.customCSS` (`css/icons.css`, then `css/site.css`).
+- `layouts/_partials/nav.html` - opens `<body>`, outputs the skip link,
+  `#page-wrapper`, brand, and desktop menu. Marks the current page with
+  `.active` and `aria-current="page"`.
+- `layouts/_partials/mobilebar.html` - fixed top bar at 840 px and below, and
+  the slide-out `#navPanel` menu. Inline JavaScript builds the panel from the
+  desktop menu links and handles focus, `inert`, `aria-expanded`, Escape,
+  outside clicks, and swipe. It moves itself right after the skip link.
+- `layouts/_partials/banner.html` - home hero: title, subtitle, buttons, and
+  the responsive banner photo.
+- `layouts/_partials/footer.html` - brand, tagline, meeting line, social links,
+  and copyright. It closes `#page-wrapper`.
+- `layouts/_partials/contact.html` - phone and email buttons (`tel:` and
+  `mailto:`) with icons, used in the home call to action.
+- `layouts/_partials/picture.html` - responsive `<picture>` helper; see
+  [Images](#images).
+- `layouts/_partials/scripts.html` - only closing `</body>` and `</html>`.
+
+Things to watch:
+
+- `nav.html` opens `<body>` and `#page-wrapper`; `footer.html` closes them.
+- `nav.html` sets the body class (`landing home` or `page-<name>`). Page CSS
+  uses those classes, for example `body.home` and `body.page-whattoexpect`.
+- The "What to expect" menu item is the outlined visitor button. CSS matches
+  it by URL: `$isCta` and `.nav-cta` in `nav.html`, and
+  `#navPanel .link[href*="whattoexpect"]` in `site.css` (also the forced-colors
+  section). Update all of these if the button moves to another page.
+
+### Updating the theme
+
+The theme is pinned by the submodule commit. To update it:
+
+```bash
+git submodule update --remote themes/alpha-church
+```
+
+Then check the project files that depend on theme files:
+
+- Compare `themes/alpha-church/layouts/single.html` with `layouts/single.html`
+  and copy over any theme changes (keep `.Title` and the picture partial).
+- Run `hugo` and confirm `layouts/_partials/header.html` still removes the
+  Google Fonts and Font Awesome imports. The `replaceRE` patterns match the
+  exact lines in the theme's `assets/css/main.css`; update the patterns if the
+  theme changes them.
+- If Font Awesome changes version or import path, update `static/css/icons.css`
+  and rebuild the subset fonts (see
+  [Add or change an icon](#add-or-change-an-icon)).
+- Review the site in a browser, especially the home page (which overrides the
+  theme index) and the mobile menu.
+
+## Content and configuration
+
+- **Page text:** edit `content/*.md`. Front matter fields in use are `title`,
+  `description` (meta description and share text), and optional `images`
+  (featured image path in `assets/img/`).
+- **Home page:** `content/_index.md` holds the banner buttons, "Church on
+  Sunday" text, four feature icons, feature image, and call to action.
+- **Menu:** `[[menu.main]]` entries in `config.toml` (`name`, `url`, `weight`).
+- **Church info:** `[params.contact]` holds phone and email.
+  `[params.footer].meeting` is the time and address line shown on every page;
+  `[params.footer].copyright` is the copyright line. `[[params.links]]` holds
+  footer social links (only Facebook now).
+- **Add a page:** create `content/my-page.md` with `title`, `description`, and
+  body text, then add it to `[menu]` in `config.toml` if it should appear in
+  the menu. Page URLs come from the file name, for example `/goodnews/`.
+  `hugo new content/my-page.md` also works, but the archetype
+  (`archetypes/default.md`) sets `draft: true`; remove that line (or set
+  `draft: false`) before the page can be deployed.
+- **Bible references** are plain text. The site does not use Bible popup
+  scripts (RefTagger and instant.page were removed).
+
+## Images
+
+- **Processed photos (`assets/img/`)** go through
+  `layouts/_partials/picture.html`. Reference them by path under `assets/`, for
+  example `img/globe_optimized.jpg` in page `images:` front matter,
+  `[params.banner].image`, or `[[feature_images.tile]].image`. Current files:
+  `banner_optimized.jpg`, `freely-10057_optimized.jpg` (Children's Ministry),
+  `globe_optimized.jpg`, `mountaincross_optimized.jpg`,
+  `openbible_optimized.jpg`.
+- The `picture` partial makes WebP files at 480, 800, and 1000 px (quality 72),
+  keeps the original JPEG as fallback, and fails the build if the asset is
+  missing. Parameters: `path`, `sizes`, `alt`, `loading`, `fetchpriority`.
+- Each call passes a `sizes` string that matches how wide the image shows in
+  the layout. If you change a layout width, update the matching `sizes` in
+  `layouts/single.html`, `layouts/index.html`, or
+  `layouts/_partials/banner.html`.
+- **Copied files (`static/img/`):** `share.jpg` (1200x630 social share image;
+  if replaced, update width, height, and alt text in `header.html`),
+  `map-addison.jpg` (static map on the home page, links to Google Maps), and
+  `biblestudy_optimized.jpg` (unused legacy image).
+
+## Styles, fonts, and icons
+
+CSS load order on every page:
+
+1. `style.main.css` - theme CSS bundled and minified by `header.html`.
+2. `css/icons.css` - small Font Awesome subset.
+3. `css/site.css` - the site's full design. Put visual changes here, not in the
+   theme.
+
+`themes/alpha-church/assets/css/main.css` starts with imports for Google Fonts
+(Source Sans Pro) and Font Awesome 7.3.1 (`all.min.css`). `header.html` removes
+both lines while building `style.main.css`.
+
+**Text fonts** are self-hosted in `static/fonts/`: Fraunces for headings and
+Source Sans 3 for body text. Their `@font-face` rules are in `site.css`; the
+license texts are `OFL-Fraunces.txt` and `OFL-SourceSans3.txt`.
+
+**Icons:** `static/css/icons.css` defines only the icons in use, and the fonts
+are subset copies in `static/fonts/fa-solid-subset.woff2` and
+`static/fonts/fa-brands-subset.woff2`.
+
+| Class | Type | Used for |
+| --- | --- | --- |
+| `fa-phone`, `fa-envelope` | solid | Home call-to-action buttons |
+| `fa-handshake-angle`, `fa-church`, `fa-comments`, `fa-heart-pulse` | solid | Home feature cards |
+| `fa-angle-down` | solid | Menu dropdowns (kept for future submenus) |
+| `fa-facebook` | brands | Footer social link |
+
+### Add or change an icon
+
+1. Find the class and codepoint in
+   `themes/alpha-church/assets/css/fontawesome/css/all.css` (Font Awesome Free
+   7.3.1).
+2. Add a rule to `static/css/icons.css`, for example
+   `.fa-star { --fa: "\f005"; }`.
+3. Rebuild the subset font so the glyph exists. Install fontTools and Brotli
+   (`pip install fonttools brotli`), then run `pyftsubset` from the repository
+   root. Current solid subset:
+   ```bash
+   pyftsubset themes/alpha-church/assets/css/fontawesome/webfonts/fa-solid-900.woff2 \
+     --unicodes="U+F086,U+F095,U+F0E0,U+F107,U+F21E,U+F4C4,U+F51D" \
+     --flavor=woff2 --output-file=static/fonts/fa-solid-subset.woff2
+   ```
+   Add the new codepoint (for example `U+F005` for `fa-star`) to the list. For
+   brand icons, subset `fa-brands-400.woff2` to
+   `static/fonts/fa-brands-subset.woff2` (currently `U+F09A`).
+4. Check that the icon draws in the browser. License details:
+   `themes/alpha-church/assets/css/fontawesome/LICENSE.txt`.
+
+## Accessibility notes
+
+- "Skip to content" is the first focusable item on every page and points to
+  `#main-content`. `<main>` has `tabindex="-1"` and a `scroll-margin-top` that
+  matches the fixed header height (76 px on desktop, 64 px on mobile), so the
+  page title stays visible below the header after the jump.
+- While the mobile menu is open, `#page-wrapper` and the skip link are `inert`;
+  the mobile bar (brand and menu button) stays usable. Escape closes the menu
+  and focus returns to the menu button.
+- Focus outlines come from `site.css`, including a forced-colors section for
+  Windows High Contrast mode. The page language is set from
+  `params.languageCode` (`en-US`).
+- Keyboard check after template changes: press Tab, confirm "Skip to content"
+  shows, press Enter, and confirm focus lands in `<main>` with the title
+  visible below the header.
+
+## Deployment
+
+- Push to `master` runs `.github/workflows/gh-pages.yml`. It checks out the
+  repository with submodules, installs Hugo 0.173.2 extended, configures Pages,
+  runs `hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"`,
+  uploads the artifact, and deploys with `actions/deploy-pages`.
+- Pull requests run only the build job. You can also run the workflow by hand
+  with `workflow_dispatch`.
+- In the repository's GitHub Pages settings, the source must be "GitHub
+  Actions". `static/CNAME` contains `hopecommunityfellowship.org`.
+
+### Custom domain and canonical link
+
+`config.toml` has `baseURL = "https://hopecommunityfellowship.org/"`, but that
+domain does not serve this site yet. As of December 2026 it returns a 301
+redirect to `/casino/` through Cloudflare. The site is live only at the GitHub
+Pages URL above.
+
+To connect the domain: set `hopecommunityfellowship.org` as the custom domain
+in the repository's Pages settings, point its DNS records at GitHub Pages, and
+remove the conflicting Cloudflare redirect.
+
+Every page has `<link rel="canonical">` and `og:url` set to `.Permalink`. The
+workflow overrides the base URL with the Pages `base_url`, so the canonical
+link is the GitHub Pages URL today. After the custom domain works, open a page
+and confirm the canonical link shows `https://hopecommunityfellowship.org/...`.
+
+## License
+
+`LICENSE` covers the site: the text, photos, and logo belong to Hope Community
+Fellowship, all rights reserved. Third-party parts keep their own licenses:
+
+- Theme: Creative Commons Attribution 3.0 Unported
+  (`themes/alpha-church/LICENSE.md`).
+- Font Awesome: see
+  `themes/alpha-church/assets/css/fontawesome/LICENSE.txt`.
+- Fraunces and Source Sans 3: SIL Open Font License 1.1
+  (`static/fonts/OFL-Fraunces.txt`, `static/fonts/OFL-SourceSans3.txt`).
