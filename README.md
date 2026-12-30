@@ -5,8 +5,8 @@ Static website for Hope Community Fellowship in Addison, Vermont. Built with
 This README is for developers and maintainers.
 
 - Live site: <https://hope-community-fellowship.github.io/hopecommunityfellowship.org/>
-- Custom domain: `hopecommunityfellowship.org` (not connected yet; see
-  [Custom domain and canonical link](#custom-domain-and-canonical-link))
+- Custom domain: none at this time. See
+  [Custom domain and canonical link](#custom-domain-and-canonical-link).
 
 ## Stack
 
@@ -24,26 +24,29 @@ This README is for developers and maintainers.
 ```bash
 git clone --recurse-submodules https://github.com/Hope-Community-Fellowship/hopecommunityfellowship.org.git
 cd hopecommunityfellowship.org
-hugo server
+hugo server --baseURL http://localhost:1313/
 ```
 
 Open <http://localhost:1313/>. If you cloned without submodules, run
 `git submodule update --init --recursive` first. Use Hugo extended 0.173.2.
 
-`hugo server` builds with `http://localhost:1313/` as the base URL, so the
-canonical link and `og:url` point there locally. That is expected.
+The `--baseURL` flag makes the local server serve at the root and set the
+canonical link and `og:url` to the local address. Without it, `hugo server`
+keeps the path from `baseURL` in `config.toml`, so the home page is at
+<http://localhost:1313/hopecommunityfellowship.org/>.
 
 Production-like build (same base URL that GitHub Pages uses today):
 
 ```bash
-hugo --minify --baseURL "https://hope-community-fellowship.github.io/hopecommunityfellowship.org/" --destination public
+hugo --minify --cleanDestinationDir --destination public
 ```
 
-The workflow builds with `--baseURL "${{ steps.pages.outputs.base_url }}/"`, so
-links, the canonical link, and `og:url` match the address where Pages serves
-the site. Hugo caches generated files in `resources/`; `resources/`, `public/`,
-and `.hugo_build.lock` are gitignored. There is no test suite. The basic check
-is that `hugo` finishes without warnings or errors, then review the pages in a
+`config.toml` sets `baseURL` to the GitHub Pages URL. The workflow overrides it
+with `--baseURL "${{ steps.pages.outputs.base_url }}/"`, so links, the
+canonical link, and `og:url` match the address where Pages serves the site.
+Hugo caches generated files in `resources/`; `resources/`, `public/`, and
+`.hugo_build.lock` are gitignored. There is no test suite. The basic check is
+that `hugo` finishes without warnings or errors, then review the pages in a
 browser.
 
 ## Repository map
@@ -244,23 +247,41 @@ are subset copies in `static/fonts/fa-solid-subset.woff2` and
 - Pull requests run only the build job. You can also run the workflow by hand
   with `workflow_dispatch`.
 - In the repository's GitHub Pages settings, the source must be "GitHub
-  Actions". `static/CNAME` contains `hopecommunityfellowship.org`.
+  Actions". With a GitHub Actions workflow, the custom domain is set only in
+  the Pages settings; a `CNAME` file has no effect.
 
 ### Custom domain and canonical link
 
-`config.toml` has `baseURL = "https://hopecommunityfellowship.org/"`, but that
-domain does not serve this site yet. As of December 2026 it returns a 301
-redirect to `/casino/` through Cloudflare. The site is live only at the GitHub
-Pages URL above.
+The site has no custom domain at this time. The repository is still named
+`hopecommunityfellowship.org`, so the GitHub Pages URL contains that name.
+`config.toml` sets `baseURL` to the GitHub Pages URL, and every page has
+`<link rel="canonical">` and `og:url` set to `.Permalink`. The workflow
+overrides the base URL with the Pages `base_url` output, so both tags show the
+GitHub Pages URL.
 
-To connect the domain: set `hopecommunityfellowship.org` as the custom domain
-in the repository's Pages settings, point its DNS records at GitHub Pages, and
-remove the conflicting Cloudflare redirect.
+To connect a new domain:
 
-Every page has `<link rel="canonical">` and `og:url` set to `.Permalink`. The
-workflow overrides the base URL with the Pages `base_url`, so the canonical
-link is the GitHub Pages URL today. After the custom domain works, open a page
-and confirm the canonical link shows `https://hopecommunityfellowship.org/...`.
+1. Register the domain. To protect it from takeover, verify it first: open your
+   GitHub account or organization settings, go to Pages → Add a domain, add
+   the `TXT` record GitHub shows, and click **Verify**. Keep the `TXT` record.
+2. Set it as the custom domain in the repository's Pages settings (Settings →
+   Pages → Custom domain). Do this before you change DNS.
+3. At the DNS provider, add the records GitHub lists:
+   - Apex domain (for example `example.org`): four `A` records for `@` pointing
+     to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and
+     `185.199.111.153`.
+   - `www` subdomain: a `CNAME` record for `www` pointing to
+     `hope-community-fellowship.github.io`. GitHub then redirects between the
+     apex domain and `www`.
+   - Other subdomains: a `CNAME` record pointing to
+     `hope-community-fellowship.github.io`.
+4. Wait for the DNS check to pass (changes can take up to 24 hours), then turn
+   on **Enforce HTTPS** in Pages settings when the option appears.
+5. Set `baseURL` in `config.toml` and the "Live site" line at the top of this
+   README to the new domain, then commit and push to `master`.
+6. Open a page and confirm the canonical link shows `https://<new-domain>/...`.
+
+Do not add a `static/CNAME` file; the workflow ignores it.
 
 ## License
 
