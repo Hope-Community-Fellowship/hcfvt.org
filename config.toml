@@ -85,12 +85,6 @@ enableRobotsTXT = true
                   ]
 
     [[params.links]]
-      service = "Twitter"
-      icon = "fa-x-twitter"
-      icon_pack = "fa-brands"
-      link = "//twitter.com/@HCFChurchVT"
-
-    [[params.links]]
       service = "Facebook"
       icon = "fa-facebook"
       icon_pack = "fa-brands"
