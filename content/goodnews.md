@@ -11,7 +11,7 @@ Here's the best news in the world--God loves us so much that He offered Jesus on
 
 It has been called the ABC's of Salvation, which is very fitting because we have been called by God to have a child-like faith.
 
-First, ADMIT you are a sinner.  Being the offspring of Adam, we are born with a sinful nature, which is demonstrated in sinful thoughts actions and attitudes.  Romans 3:23 assures us that we are not alone in this profession.
+First, ADMIT you are a sinner.  Being the offspring of Adam, we are born with a sinful nature, which is demonstrated in sinful thoughts, actions, and attitudes.  Romans 3:23 assures us that we are not alone in this profession.
 
 > For all have sinned and fallen short of the glory of God. (Romans 3:23)
 

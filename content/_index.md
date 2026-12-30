@@ -12,7 +12,7 @@
 #Details for the box below the banner
 [services]
   title = "Church on Sunday"
-  text = "We meet at 10AM at [973 Nortontown Road, Addison VT 05491](https://www.google.com/maps?q=973+Nortontown+Road,+Addison,+VT,+USA) in the Kauffman's front yard."
+  text = "We meet at 10AM at [973 Nortontown Road, Addison VT 05491](https://www.google.com/maps?q=973+Nortontown+Road,+Addison,+VT,+USA) in the Kauffmans' front yard."
   map_location = "Kauffman's Front Yard"
 
 [feature_icons]
@@ -54,12 +54,12 @@
 
   [[feature_images.tile]]
     image = "img/freely-10057.jpg"
-    title = "Childrens' Ministry"
-    text = "A church for the family. We offer childrends ministry during our Sunday service."
+    title = "Children's Ministry"
+    text = "A church for the family. We offer children's ministry during our Sunday service."
 
   [[feature_images.tile]]
     image = "img/biblestudy.jpg"
-    title = "Thursday Biblestudy"
+    title = "Thursday Bible Study"
     text = "Want more during the week?"
     url = "whattoexpect#thursday-bible-study"
     button_text="Join us for Thursday evening Bible study!"

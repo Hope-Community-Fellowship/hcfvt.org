@@ -14,9 +14,6 @@ rssLimit = 5
 
 enableEmoji = true
 
-# Enter your tracking code to enable Google Analytics
-googleAnalytics = ""
-
 enableInlineShortcodes = true
 
 # No content uses taxonomies yet. Keep this empty so no empty taxonomy pages are built.
@@ -58,12 +55,12 @@ enableInlineShortcodes = true
     url = "/missionstatement"
     weight = 6
 
-# Paramaters for the whole site
+# Parameters for the whole site
 [params]
   title = "Hope Community Fellowship"
   subtitle = "Holding forth the faith that is founded in the facts."
   Author.name = "David McClellan"
-  keywords = ["theme", "hugo", "podcast"]
+  keywords = ["Hope Community Fellowship", "Addison", "Vermont", "church", "Bible"]
   languageCode = "en" # For accessibility this needs to be set. You can find all language codes at https://www.w3schools.com/tags/ref_language_codes.asp
   bible_popups = "faithlife" #faithlife, blb
   bible_version = "ESV" #HCSB, NIV, NLT, ESV, etc.
@@ -81,24 +78,8 @@ enableInlineShortcodes = true
     longitude = "-73.29052538667707"
     zoom = "18"
 
-  [params.contact]
-    #Use this section to automate contact form.
-    #Set service to either "netlify", "formspree" or "php"
-    #For formspree, please setup an account at https://formspree.io/
-    #For netlify, please read https://www.netlify.com/docs/form-handling/
-    #
-    #If you use netlify, you'll need to set the confirm_page value (otherwise users will see a generic netlify response)
-    #If you use formspree, you'll need to set your formspree form_id.
-    #
-    #If you use php, you need to host this site on a Server capable of running php.
-    # Please edit the /static/contact_mail.php file from the exampleSite.
-    service = "netlify" #or "formspree" or "php"
-    confirm_page = "/contact_thanks" #only used by netlify
-    # formspree_formid="" #only used by formspree
-
-
     [params.footer]
-      copyright = ["Copyright 2024 Hope Community Fellowship - All Rights Reserved"
+      copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"
                   ]
 
     [[params.links]]
