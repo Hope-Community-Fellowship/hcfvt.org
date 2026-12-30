@@ -1,0 +1,9 @@
+/* Let a single homepage feature card fill the whole row. */
+#main > .row > .col-6:only-child {
+	width: 100%;
+}
+
+/* Give the embedded homepage map a visible height (missing in the theme). */
+.map {
+	height: 25em;
+}

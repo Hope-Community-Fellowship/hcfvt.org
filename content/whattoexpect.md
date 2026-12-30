@@ -4,7 +4,7 @@ title: "What to expect on your first visit"
 
 ## First time? We're glad to help!
 
-Hope meets on Sunday mornings at the Kauffmans' house in Addison Vermont. Most days when the weather is nice, we meet outside in the front yard. Park where you can. If the grass looks safe, go for it!
+Hope meets on Sunday mornings at the Addison Community Center, 121 VT-17, Addison, VT 05491.
 
 Please be sure to bring a lawn chair of some sort. If you forget for whatever reason, we do have some chairs for you to sit in, it's okay!
 
@@ -12,9 +12,6 @@ Services start at 10AM. We start with worship in song. The music is a mix of con
 
 After music we move on to a message from Pastor Jeff Kauffman. Currently, we're working through the Old Testament book of Joshua.
 
-## Thursday Bible Study
-Bible Study starts at 6:30PM every Thursday night. We meet at the Myer's home. Their address is [1233 Satterly Road in Ferrisburgh](https://www.google.com/maps?q=1233+Satterly+Road+Satterly+Rd+Ferrisburgh+VT). Please come join us for a time of food and fellowship! We usually finish up around 7:30PM with more fellowship to follow if you'd like!
-
 ## Men's Meeting
 
-The men of the church meet once a month on Saturday morning at 7AM. We meet at [2867 Mountain Road in Addison Vermont](https://www.google.com/maps?q=2867+Mountain+Road+Addison+VT).
+The men of the church meet once a month on Saturday morning at 7AM. We meet at [Addison Community Center, 121 VT-17, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491).

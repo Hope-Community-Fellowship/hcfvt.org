@@ -2,10 +2,10 @@
 title: "Contact"
 ---
 
-Visit us at [973 Nortontown Road, Addison VT](https://www.google.com/maps?q=973+Nortontown+Road,+Addison,+VT,+USA)
+Visit us at [Addison Community Center, 121 VT-17, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491)
 
 Need to chat? Give us a call (802) 349 - 9380
 
 Prefer email? Go for it! hcfpastor@yahoo.com
 
-Need to send us a letter? We're all eyes! Hope Community Fellowship - 2867 Mountain Road, Addison VT 05491
+Need to send us a letter? We're all eyes! Hope Community Fellowship - Addison Community Center, 121 VT-17, Addison, VT 05491

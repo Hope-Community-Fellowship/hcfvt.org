@@ -65,6 +65,7 @@ enableInlineShortcodes = true
   bible_popups = "faithlife" #faithlife, blb
   bible_version = "ESV" #HCSB, NIV, NLT, ESV, etc.
   instant_page = true
+  customCSS = ["css/site.css"]
 
   [params.banner]
     image = "img/banner_optimized.jpg"
@@ -74,9 +75,9 @@ enableInlineShortcodes = true
 
   [params.map]
     service = "osm" #"osm" for OpenStreetMaps, "google" for Google Maps, or "mapbox" for Mapbox, see SETUP.md
-    latitude = "44.06024181551744"
-    longitude = "-73.29052538667707"
-    zoom = "18"
+    latitude = "44.0880004"
+    longitude = "-73.3049052"
+    zoom = "16"
 
     [params.footer]
       copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"

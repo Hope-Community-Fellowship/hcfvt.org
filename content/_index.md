@@ -12,8 +12,8 @@
 #Details for the box below the banner
 [services]
   title = "Church on Sunday"
-  text = "We meet at 10AM at [973 Nortontown Road, Addison VT 05491](https://www.google.com/maps?q=973+Nortontown+Road,+Addison,+VT,+USA) in the Kauffmans' front yard."
-  map_location = "Kauffman's Front Yard"
+  text = "We meet at 10AM at [Addison Community Center, 121 VT-17, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491)."
+  map_location = "Addison Community Center"
 
 [feature_icons]
   #These feature icons look best if there's an even number of them.
@@ -49,20 +49,13 @@
     text = "Knowing Love. Being Loved. The greatest commandment"
 
 [feature_images]
-#These feature images look best if there's an even number of them.
+# A single feature image tile fills the whole row (see static/css/site.css).
   enable = true
 
   [[feature_images.tile]]
     image = "img/freely-10057_optimized.jpg"
     title = "Children's Ministry"
     text = "A church for the family. We offer children's ministry during our Sunday service."
-
-  [[feature_images.tile]]
-    image = "img/biblestudy_optimized.jpg"
-    title = "Thursday Bible Study"
-    text = "Want more during the week?"
-    url = "whattoexpect#thursday-bible-study"
-    button_text="Join us for Thursday evening Bible study!"
 
 [CTA]
   heading = "Get in touch!"
