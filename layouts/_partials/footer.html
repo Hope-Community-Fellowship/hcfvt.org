@@ -6,6 +6,7 @@
         <span class="footer-brand-text">{{ site.Params.title }}</span>
       </a>
       {{ with site.Params.subtitle }}<p class="footer-tagline">{{ . }}</p>{{ end }}
+      {{ with site.Params.footer.meeting }}<p class="footer-info">{{ . }}</p>{{ end }}
       <ul class="icons">
         {{ range .Site.Params.links }}
         {{ $pack := or .icon_pack "fa" }}

@@ -5,6 +5,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}" />
+		<link rel="canonical" href="{{ .Permalink }}" />
 		<meta name="theme-color" content="#1E4D3B" />
 		{{- $desc := .Description | default site.Params.subtitle -}}
 		{{- $shareTitle := site.Params.title -}}
@@ -50,11 +51,15 @@
 		<meta name="twitter:image:alt" content="An open Bible beside a mug on a table" />
 
 		{{ $opts := dict "minify" true }}
-		{{/* The theme CSS hard-codes a Google Fonts import for "Source Sans Pro".
-		     The site uses self-hosted Source Sans 3 in site.css, so drop that one
-		     import and keep the rest of the theme CSS and any googleFonts setting. */}}
+		{{/* The theme CSS hard-codes two imports we do not use: a Google Fonts
+		     import for "Source Sans Pro" and the full Font Awesome stylesheet.
+		     The site uses self-hosted Source Sans 3 in site.css and a small Font
+		     Awesome subset in css/icons.css, so drop both imports and keep the
+		     rest of the theme CSS and any googleFonts setting. */}}
 		{{ $rawCss := resources.Get "css/main.css" }}
-		{{ $themeCss := $rawCss.Content | replaceRE `(?m)^[ \t]*@import url\("https://fonts\.googleapis\.com/css\?family=Source\+Sans\+Pro:[^"]*"\);\r?\n?` "" }}
+		{{ $themeCss := $rawCss.Content
+			| replaceRE `(?m)^[ \t]*@import url\("https://fonts\.googleapis\.com/css\?family=Source\+Sans\+Pro:[^"]*"\);\r?\n?` ""
+			| replaceRE `(?m)^[ \t]*@import url\("\./fontawesome/css/all\.min\.css"\);\r?\n?` "" }}
 		{{ $style := resources.FromString "css/main.css" $themeCss | resources.ExecuteAsTemplate "style.main.css" . | css.Build $opts }}
 
 		<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" media="screen" crossorigin="anonymous" />

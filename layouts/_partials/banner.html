@@ -16,7 +16,7 @@
     </div>
     <div class="banner-media">
       {{ $bannerImg := .Site.Params.banner.image | default "img/banner_optimized.jpg" }}
-      <img src="{{ $bannerImg | relURL }}" width="1920" height="1280" alt="" decoding="async" fetchpriority="high">
+      {{ partial "picture" (dict "path" $bannerImg "alt" "" "sizes" "(max-width: 600px) calc(100vw - 40px), (max-width: 900px) min(calc(100vw - 48px), 620px), (max-width: 1168px) calc((100vw - 104px) * 0.49), 498px" "loading" "eager" "fetchpriority" "high") }}
     </div>
   </div>
 </section>

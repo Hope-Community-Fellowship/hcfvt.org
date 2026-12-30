@@ -1,5 +1,6 @@
 <!-- layouts/_partials/nav.html -->
 <body class="{{ if .IsHome }}landing home{{ else }}page-{{ with .File }}{{ .ContentBaseName }}{{ else }}inner{{ end }}{{ end }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="page-wrapper">
     <header id="header"{{ if .IsHome }} class="alt"{{ end }}>
       <h1>

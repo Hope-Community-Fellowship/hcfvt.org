@@ -1,12 +1,10 @@
 {{ partial "header" . .Section "list" }}
 {{ partial "nav" . }}
 
+<main id="main-content" tabindex="-1">
 {{ block "main" . }}
 {{ end }}
+</main>
 
 {{ partialCached "footer" . }}
-{{ if .IsPage }}
-  {{ partialCached "scripts" . .Section "single" }}
-{{ else }}
-  {{ partialCached "scripts" . .Section "list" }}
-{{ end }}
+{{ partial "scripts" . }}

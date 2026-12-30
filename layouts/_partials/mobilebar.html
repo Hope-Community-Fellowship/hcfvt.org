@@ -14,8 +14,13 @@
   var toggle = bar.querySelector('.mobile-toggle');
   var page = document.getElementById('page-wrapper');
 
-  // Keep the bar first in the tab order: it is the mobile header.
-  if (document.body.firstChild !== bar) {
+  // Keep the bar first in the tab order, right after the skip link.
+  var skipLink = document.querySelector('.skip-link');
+  if (skipLink && skipLink.parentNode === document.body) {
+    if (bar.parentNode !== document.body || bar.previousElementSibling !== skipLink) {
+      document.body.insertBefore(bar, skipLink.nextSibling);
+    }
+  } else if (document.body.firstChild !== bar) {
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
@@ -108,6 +113,10 @@
       } else {
         page.removeAttribute('aria-hidden');
       }
+    }
+
+    if (skipLink) {
+      skipLink.inert = open;
     }
 
     if (toggle) {

@@ -1,0 +1,92 @@
+/* Font Awesome Free 7.3.1 subset: only the icons this site uses.
+   Solid: phone, envelope, handshake-angle, church, comments, heart-pulse,
+   angle-down. Brands: facebook.
+   Font Awesome Free by Fonticons, Inc. - https://fontawesome.com/license/free
+   Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License.
+   The WOFF2 files in ../fonts/ are subset copies of the Font Awesome fonts.
+   See themes/alpha-church/assets/css/fontawesome/LICENSE.txt. */
+
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../fonts/fa-solid-subset.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 7 Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/fa-brands-subset.woff2") format("woff2");
+}
+
+.fa-solid,
+.fas,
+.fa-brands {
+  display: var(--fa-display, inline-block);
+  width: var(--fa-width, 1.25em);
+  font-style: normal;
+  font-variant: normal;
+  font-synthesis: none;
+  line-height: 1;
+  text-align: center;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fa-solid,
+.fas {
+  font-family: "Font Awesome 7 Free", sans-serif;
+  font-weight: 900;
+}
+
+.fa-brands {
+  font-family: "Font Awesome 7 Brands", sans-serif;
+  font-weight: 400;
+}
+
+.fa-solid::before,
+.fas::before,
+.fa-brands::before {
+  content: var(--fa);
+}
+
+/* The theme's .icon::before rule sets font-weight: 900. Keep brand icons at 400. */
+.icon.fa-brands::before {
+  font-weight: 400;
+}
+
+.fa-phone {
+  --fa: "\f095";
+}
+
+.fa-envelope {
+  --fa: "\f0e0";
+}
+
+.fa-handshake-angle {
+  --fa: "\f4c4";
+}
+
+.fa-church {
+  --fa: "\f51d";
+}
+
+.fa-comments {
+  --fa: "\f086";
+}
+
+.fa-heart-pulse {
+  --fa: "\f21e";
+}
+
+.fa-angle-down {
+  --fa: "\f107";
+}
+
+.fa-facebook {
+  --fa: "\f09a";
+}

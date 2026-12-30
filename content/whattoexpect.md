@@ -13,7 +13,7 @@ No need to bring a chair. We have chairs for you to sit in.
 
 We start with worship in song. The music is a mix of contemporary hymns and modern day classics, but always has a clear, Bible-based message.
 
-After music we move on to a message from Pastor Jeff Kauffman. Currently, we're working through the Old Testament book of Joshua.
+After music we move on to a message from Pastor Jeff Kauffman.
 
 Children's ministry is offered during the Sunday service. If you have questions about children's ministry check-in or parking, contact Pastor Jeff Kauffman at [(802) 349-9380](tel:+18023499380) or [hcfpastor@yahoo.com](mailto:hcfpastor@yahoo.com).
 

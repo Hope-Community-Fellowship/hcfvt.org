@@ -1,0 +1,17 @@
+{{- /* Responsive photo from assets/.
+       Params: path (required), sizes (required), alt, loading, fetchpriority. */ -}}
+{{- $img := resources.Get .path -}}
+{{- if not $img -}}{{ errorf "picture: image %q not found in assets" .path }}{{- end -}}
+{{- $widths := slice 480 800 1000 -}}
+{{- $srcset := slice -}}
+{{- range $widths -}}
+  {{- if le . $img.Width -}}
+    {{- $variant := $img.Resize (printf "%dx webp q72" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+  {{- end -}}
+{{- end -}}
+<picture>
+  <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}">
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt | default "" }}" loading="{{ .loading | default "lazy" }}" decoding="async"{{ with .fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+</picture>
+

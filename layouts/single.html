@@ -1,0 +1,36 @@
+{{/* Overrides themes/alpha-church/layouts/single.html only to render the
+     featured image as a responsive WebP <picture> via the picture partial
+     (and to use .Title). Keep the rest in sync with the theme file. */}}
+{{ define "main" }}
+
+			{{ "<!-- Main layouts/single.html -->" | safeHTML }}
+				<section id="main" class="container">
+					<header>
+						<h2>{{ if .Draft }}DRAFT: {{end}}{{ .Title }}</h2>
+						{{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+					</header>
+					<div class="box">
+						{{ with .Params.images }}
+							<span class="image featured">{{ partial "picture" (dict "path" (index . 0) "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 840px) calc(100vw - 40px), (max-width: 948px) calc(100vw - 48px), 900px") }}</span>
+						{{ end }}
+						<div class="page-content">{{ .Content }}</div>
+						{{ if or .Params.tags .Params.date }}
+							<hr />
+							<div id="meta">
+							{{ with .Params.tags }}
+								<p>Tags:
+									{{ range $index, $key:= . }}
+										{{ if $index }}, {{ end }}
+										{{ if gt (len $key) 0 }}
+						  		<a href="/tags/{{$key | urlize }}/">#{{ $key }}</a>
+										{{ end }} {{/* if gt len */}}
+									{{ end }} {{/* range */}}
+							  </p>
+							{{ end }} {{/* if tags */}}
+							{{ with .Params.date }}<p class="meta">{{ i18n "published" }} {{ . | dateFormat "January 2, 2006"}}</p>{{ end }}
+							{{ with .Params.lastmod }}<p class="meta">{{ i18n "updated" }} {{ . | dateFormat "January 2, 2006"}}</p>{{ end }}
+							</div>
+						{{ end }} {{/* if meta */}}
+					</div>
+				</section>
+{{ end }}
