@@ -53,12 +53,12 @@
   enable = true
 
   [[feature_images.tile]]
-    image = "img/freely-10057.jpg"
+    image = "img/freely-10057_optimized.jpg"
     title = "Children's Ministry"
     text = "A church for the family. We offer children's ministry during our Sunday service."
 
   [[feature_images.tile]]
-    image = "img/biblestudy.jpg"
+    image = "img/biblestudy_optimized.jpg"
     title = "Thursday Bible Study"
     text = "Want more during the week?"
     url = "whattoexpect#thursday-bible-study"

@@ -1,6 +1,6 @@
 ---
 title: "What We Believe"
-images: [img/mountaincross.jpg]
+images: [img/mountaincross_optimized.jpg]
 ---
 
 ## We believe in these unchanging truths from the Bible

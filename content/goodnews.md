@@ -1,6 +1,6 @@
 ---
 title: "Good News"
-images: [img/openbible.jpg]
+images: [img/openbible_optimized.jpg]
 draft: false
 ---
 ## Good News - God's Plan of Salvation

@@ -1,6 +1,6 @@
 ---
 title: "Mission Statement"
-images: [img/globe.jpg]
+images: [img/globe_optimized.jpg]
 ---
 
 ## As a church family we strive to obey the Bible
