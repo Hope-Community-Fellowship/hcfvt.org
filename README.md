@@ -17,8 +17,9 @@ This README is for developers and maintainers.
   `themes/alpha-church` (git submodule). Do not edit the theme. Override
   templates in `layouts/` and styles in `static/css/site.css`.
 - **Hosting:** GitHub Pages via GitHub Actions.
-- **Assets:** self-hosted fonts, a Font Awesome subset, and no third-party
-  scripts or Google Fonts.
+- **Assets:** self-hosted fonts, a Font Awesome subset, and no Google Fonts.
+  The only third-party script is the optional Google Analytics tag
+  (`[params.analytics].ga4`).
 
 ## Quick start
 
@@ -52,7 +53,7 @@ browser.
 
 | Path | Purpose |
 | --- | --- |
-| `config.toml` | Site settings: menu, contact details, footer text, banner image, social links, custom CSS list. |
+| `config.toml` | Site settings: menu, contact details, address and worship values (JSON-LD), analytics ID, footer text, banner image, social links, custom CSS list. |
 | `content/` | Page text and front matter. `_index.md` drives the home page; every other `.md` file is one page. |
 | `layouts/` | Project overrides of theme templates; see [Templates and layout overrides](#templates-and-layout-overrides). |
 | `assets/img/` | Source photos. Hugo resizes and converts them to WebP at build time. |
@@ -79,11 +80,11 @@ Hugo picks a file in `layouts/` before the same file in the theme:
   subpath such as the old GitHub Pages URL.
 - `layouts/robots.txt` - allows crawlers and points to `sitemap.xml`.
 - `layouts/_partials/header.html` - `<head>`: title, description, canonical
-  link, Open Graph/Twitter tags, favicon, and a small `Church` JSON-LD block
-  (name, address, Sunday time, phone, site URL, social links). It strips the
-  theme CSS's Google Fonts and Font Awesome `@import` lines, builds the
-  minified theme CSS with Hugo Pipes, and loads `params.customCSS`
-  (`css/icons.css`, then `css/site.css`).
+  link, Open Graph/Twitter tags, favicon, the Google tag (when configured), and
+  a small `Church` JSON-LD block (name, address, Sunday time, phone, site URL,
+  social links). It strips the theme CSS's Google Fonts and Font Awesome
+  `@import` lines, builds the minified theme CSS with Hugo Pipes, and loads
+  `params.customCSS` (`css/icons.css`, then `css/site.css`).
 - `layouts/_partials/nav.html` - opens `<body>`, outputs the skip link,
   `#page-wrapper`, brand, and desktop menu. Marks the current page with
   `.active` and `aria-current="page"`.
@@ -147,6 +148,9 @@ Then check the project files that depend on theme files:
   time and address line shown on every page; keep it in step with those.
   `[params.footer].copyright` is the copyright line. `[[params.links]]` holds
   footer social links (only Facebook now) and the JSON-LD `sameAs` links.
+- **Analytics:** `[params.analytics].ga4` holds the Google Analytics 4
+  Measurement ID (`G-...`). The Google tag (`gtag.js`) is added to `<head>` on
+  every page. Set it to an empty string to load no Google tag.
 - **Add a page:** create `content/my-page.md` with `title`, `description`, and
   body text, then add it to `[menu]` in `config.toml` if it should appear in
   the menu. Page URLs come from the file name, for example `/goodnews/`.

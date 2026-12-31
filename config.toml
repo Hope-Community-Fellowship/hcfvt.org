@@ -90,6 +90,10 @@ enableRobotsTXT = true
     day = "Sunday"
     time = "10:00"
 
+  # Google Analytics 4 Measurement ID. Leave empty to load no Google tag.
+  [params.analytics]
+    ga4 = "G-LZHHVRK3CP"
+
   [params.footer]
     meeting = "Sundays at 10 AM · Addison Community Center, 121 VT-17, Addison, VT"
     copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"
