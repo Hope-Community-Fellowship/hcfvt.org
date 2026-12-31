@@ -4,8 +4,9 @@ Static website for Hope Community Fellowship in Addison, Vermont. Built with
 [Hugo](https://gohugo.io/) and deployed with GitHub Actions to GitHub Pages.
 This README is for developers and maintainers.
 
-- Live site: <https://hope-community-fellowship.github.io/hopecommunityfellowship.org/>
-- Custom domain: none at this time. See
+- Live site: <https://hcfvt.org/>
+- Custom domain: `hcfvt.org` (apex domain), set in the repository's Pages
+  settings. `www.hcfvt.org` and the GitHub Pages URL redirect to it. See
   [Custom domain and canonical link](#custom-domain-and-canonical-link).
 
 ## Stack
@@ -30,10 +31,10 @@ hugo server --baseURL http://localhost:1313/
 Open <http://localhost:1313/>. If you cloned without submodules, run
 `git submodule update --init --recursive` first. Use Hugo extended 0.173.2.
 
-The `--baseURL` flag makes the local server serve at the root and set the
-canonical link and `og:url` to the local address. Without it, `hugo server`
-keeps the path from `baseURL` in `config.toml`, so the home page is at
-<http://localhost:1313/hopecommunityfellowship.org/>.
+The `--baseURL` flag sets the canonical link and `og:url` to the local
+address. Now that `baseURL` in `config.toml` has no subpath, plain
+`hugo server` also serves the site at <http://localhost:1313/> with local
+canonical links.
 
 Production-like build (same base URL that GitHub Pages uses today):
 
@@ -41,7 +42,7 @@ Production-like build (same base URL that GitHub Pages uses today):
 hugo --minify --cleanDestinationDir --destination public
 ```
 
-`config.toml` sets `baseURL` to the GitHub Pages URL. The workflow overrides it
+`config.toml` sets `baseURL` to `https://hcfvt.org/`. The workflow overrides it
 with `--baseURL "${{ steps.pages.outputs.base_url }}/"`, so links, the
 canonical link, and `og:url` match the address where Pages serves the site.
 Hugo caches generated files in `resources/`; `resources/`, `public/`, and
@@ -76,7 +77,8 @@ Hugo picks a file in `layouts/` before the same file in the theme:
 - `layouts/single.html` - copy of the theme single page, changed for `.Title`
   and the responsive `<picture>` featured image.
 - `layouts/404.html` - 404 content. Its home link uses `site.Home.RelPermalink`
-  instead of a hard-coded `/`, so it works under the Pages subpath.
+  instead of a hard-coded `/`, so it works at the domain root and under a
+  subpath such as the old GitHub Pages URL.
 - `layouts/robots.txt` - allows crawlers and points to `sitemap.xml`.
 - `layouts/_partials/header.html` - `<head>`: title, description, canonical
   link, Open Graph/Twitter tags, favicon. It strips the theme CSS's Google Fonts
@@ -252,14 +254,30 @@ are subset copies in `static/fonts/fa-solid-subset.woff2` and
 
 ### Custom domain and canonical link
 
-The site has no custom domain at this time. The repository is still named
-`hopecommunityfellowship.org`, so the GitHub Pages URL contains that name.
-`config.toml` sets `baseURL` to the GitHub Pages URL, and every page has
-`<link rel="canonical">` and `og:url` set to `.Permalink`. The workflow
-overrides the base URL with the Pages `base_url` output, so both tags show the
-GitHub Pages URL.
+The site is served at `https://hcfvt.org/` (apex domain). `www.hcfvt.org` and
+the GitHub Pages URL
+(`https://hope-community-fellowship.github.io/hopecommunityfellowship.org/`)
+redirect to it. The repository name is still `hopecommunityfellowship.org`;
+only the public address changed.
 
-To connect a new domain:
+`config.toml` sets `baseURL` to `https://hcfvt.org/`, and every page has
+`<link rel="canonical">` and `og:url` set to `.Permalink`. The workflow
+overrides the base URL with the Pages `base_url` output, which follows the
+custom domain in the repository's Pages settings. Keep the two in step.
+
+Current DNS setup at Cloudflare:
+
+- `hcfvt.org` has four `A` records for `@`, pointing to `185.199.108.153`,
+  `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
+- `www` has a `CNAME` record pointing to
+  `hope-community-fellowship.github.io`.
+- All records are **DNS only** (grey cloud). The Cloudflare proxy stops GitHub
+  from getting an HTTPS certificate.
+- The custom domain is set only in the repository's Pages settings (Settings →
+  Pages → Custom domain). Do not add a `static/CNAME` file; the workflow
+  ignores it.
+
+To connect another domain:
 
 1. Register the domain. To protect it from takeover, verify it first: open your
    GitHub account or organization settings, go to Pages → Add a domain, add
@@ -275,13 +293,16 @@ To connect a new domain:
      apex domain and `www`.
    - Other subdomains: a `CNAME` record pointing to
      `hope-community-fellowship.github.io`.
-4. Wait for the DNS check to pass (changes can take up to 24 hours), then turn
-   on **Enforce HTTPS** in Pages settings when the option appears.
+   - If the provider offers a proxy (for example Cloudflare), set the records
+     to **DNS only**.
+4. Wait for the DNS check to pass. A new domain can take a few minutes to a few
+   hours to show up in DNS. A "domain does not exist" answer can stay cached
+   for up to one hour, so the GitHub error can stay after the records are
+   correct. When the check passes, GitHub issues the HTTPS certificate. Then
+   turn on **Enforce HTTPS** in Pages settings.
 5. Set `baseURL` in `config.toml` and the "Live site" line at the top of this
    README to the new domain, then commit and push to `master`.
 6. Open a page and confirm the canonical link shows `https://<new-domain>/...`.
-
-Do not add a `static/CNAME` file; the workflow ignores it.
 
 ## License
 
