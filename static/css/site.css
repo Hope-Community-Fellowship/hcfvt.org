@@ -1170,6 +1170,10 @@ body.page-whattoexpect .box {
 }
 
 body.page-whattoexpect .page-content > p:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 12px;
   padding: 24px 26px;
   margin: 0 0 26px 0;
   background: var(--pine-soft);
@@ -1180,14 +1184,14 @@ body.page-whattoexpect .page-content > p:first-of-type {
   line-height: 1.6;
 }
 
-/* "Get directions" link becomes a clear action button. */
+/* "Get directions" and calendar links become clear action buttons in one row. */
 body.page-whattoexpect .page-content > p:first-of-type a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
   min-height: 46px;
-  margin-top: 16px;
+  margin-top: 0;
   padding: 0 22px;
   background: var(--pine);
   border: 0;
