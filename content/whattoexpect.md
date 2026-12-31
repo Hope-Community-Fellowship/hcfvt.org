@@ -9,7 +9,7 @@ Hope meets on Sunday mornings at 10AM at the Addison Community Center, 121 VT-17
 
 Use the front entrance. Our meeting room is all the way in the back of the building, in the classroom.
 
-No need to bring a chair. We have chairs for you to sit in.
+We have chairs for you to sit in.
 
 We start with worship in song. The music is a mix of contemporary hymns and modern day classics, but always has a clear, Bible-based message.
 
