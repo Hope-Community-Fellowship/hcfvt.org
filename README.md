@@ -32,9 +32,7 @@ Open <http://localhost:1313/>. If you cloned without submodules, run
 `git submodule update --init --recursive` first. Use Hugo extended 0.173.2.
 
 The `--baseURL` flag sets the canonical link and `og:url` to the local
-address. Now that `baseURL` in `config.toml` has no subpath, plain
-`hugo server` also serves the site at <http://localhost:1313/> with local
-canonical links.
+address; plain `hugo server` also works now that `baseURL` has no subpath.
 
 Production-like build (same base URL that GitHub Pages uses today):
 
@@ -265,17 +263,20 @@ only the public address changed.
 overrides the base URL with the Pages `base_url` output, which follows the
 custom domain in the repository's Pages settings. Keep the two in step.
 
-Current DNS setup at Cloudflare:
+Current setup:
 
-- `hcfvt.org` has four `A` records for `@`, pointing to `185.199.108.153`,
-  `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
-- `www` has a `CNAME` record pointing to
-  `hope-community-fellowship.github.io`.
-- All records are **DNS only** (grey cloud). The Cloudflare proxy stops GitHub
-  from getting an HTTPS certificate.
+- DNS at Cloudflare: `hcfvt.org` has four `A` records for `@`, pointing to
+  `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and
+  `185.199.111.153`. `www` is a `CNAME` to
+  `hope-community-fellowship.github.io`. All records are **DNS only** (grey
+  cloud); the Cloudflare proxy stops GitHub from getting an HTTPS certificate.
 - The custom domain is set only in the repository's Pages settings (Settings →
   Pages → Custom domain). Do not add a `static/CNAME` file; the workflow
   ignores it.
+- Domain verification is separate from serving: add the `TXT` record from
+  organization settings → Pages → Add a domain (step 1 below) and keep it. It
+  stops other GitHub accounts from using the domain; the site serves without
+  it.
 
 To connect another domain:
 
@@ -284,17 +285,11 @@ To connect another domain:
    the `TXT` record GitHub shows, and click **Verify**. Keep the `TXT` record.
 2. Set it as the custom domain in the repository's Pages settings (Settings →
    Pages → Custom domain). Do this before you change DNS.
-3. At the DNS provider, add the records GitHub lists:
-   - Apex domain (for example `example.org`): four `A` records for `@` pointing
-     to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and
-     `185.199.111.153`.
-   - `www` subdomain: a `CNAME` record for `www` pointing to
-     `hope-community-fellowship.github.io`. GitHub then redirects between the
-     apex domain and `www`.
-   - Other subdomains: a `CNAME` record pointing to
-     `hope-community-fellowship.github.io`.
-   - If the provider offers a proxy (for example Cloudflare), set the records
-     to **DNS only**.
+3. At the DNS provider, add the records GitHub lists: four `A` records for the
+   apex to the GitHub Pages IPs above, and a `CNAME` to
+   `hope-community-fellowship.github.io` for `www` and any other subdomain.
+   GitHub redirects between the apex domain and `www`. Keep records **DNS
+   only** if the provider offers a proxy, as in the current setup above.
 4. Wait for the DNS check to pass. A new domain can take a few minutes to a few
    hours to show up in DNS. A "domain does not exist" answer can stay cached
    for up to one hour, so the GitHub error can stay after the records are
