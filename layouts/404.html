@@ -6,7 +6,7 @@
       <h2>404 Not Found</h2>
     </header>
     <div class="box">
-      Oops, something went wrong. Time to go <a href="{{ site.Home.RelPermalink }}">home</a>.
+      <p>Oops, something went wrong. Go to the <a href="{{ site.Home.RelPermalink }}">home page</a>, learn <a href="{{ with site.GetPage "/whattoexpect" }}{{ .RelPermalink }}{{ end }}">what to expect</a>, or <a href="{{ with site.GetPage "/contact" }}{{ .RelPermalink }}{{ end }}">contact us</a>.</p>
     </div>
   </section>
 {{ end }}

@@ -49,18 +49,25 @@ enableRobotsTXT = true
     weight = 4
 
   [[menu.main]]
+    name = "Giving"
+    url = "/giving"
+    weight = 5
+
+  [[menu.main]]
     name = "Contact Us"
     url = "/contact"
-    weight = 5
+    weight = 6
 
   [[menu.main]]
     name = "Mission Statement"
     url = "/missionstatement"
-    weight = 6
+    weight = 7
 
 # Parameters for the whole site
 [params]
   title = "Hope Community Fellowship"
+  # Added after the site name in the home page browser and share title.
+  homeTitle = "Church in Addison, Vermont"
   subtitle = "Holding forth the faith that is founded in the facts."
   Author.name = "David McClellan"
   keywords = ["Hope Community Fellowship", "Addison", "Vermont", "church", "Bible"]
@@ -96,6 +103,7 @@ enableRobotsTXT = true
 
   [params.footer]
     meeting = "Sundays at 10 AM · Addison Community Center, 121 VT-17, Addison, VT"
+    directions = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491"
     copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"
                 ]
 

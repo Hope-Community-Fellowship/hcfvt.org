@@ -5,7 +5,7 @@ description: "Plan your first visit to Hope Community Fellowship: Sunday worship
 
 ## First time? We're glad to help!
 
-Hope meets on Sunday mornings at 10AM at the Addison Community Center, 121 VT-17, Addison, VT 05491. [Get directions](https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491)
+Hope meets on Sunday mornings at 10AM at the Addison Community Center, 121 VT-17, Addison, VT 05491. [Get directions](https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491) {{< calendar-link >}}
 
 Use the front entrance. Our meeting room is all the way in the back of the building, in the classroom.
 

@@ -142,11 +142,15 @@ Then check the project files that depend on theme files:
 - **Home page:** `content/_index.md` holds the banner buttons, "Church on
   Sunday" text, four feature icons, feature image, and call to action.
 - **Menu:** `[[menu.main]]` entries in `config.toml` (`name`, `url`, `weight`).
+- **Home page title:** `[params].homeTitle` is added after the site name in the
+  home page browser title and share title.
 - **Church info:** `[params.contact]` holds phone and email. `[params.address]`
   (street, city, region, postal, country) and `[params.worship]` (day, time)
   feed the `Church` JSON-LD in `header.html`. `[params.footer].meeting` is the
-  time and address line shown on every page; keep it in step with those.
-  `[params.footer].copyright` is the copyright line. `[[params.links]]` holds
+  time and address line shown on every page; `[params.footer].directions` is the
+  directions link for that line. Keep the meeting text and directions link in
+  step with `[params.address]`. `[params.footer].copyright` is the copyright line.
+  `[[params.links]]` holds
   footer social links (only Facebook now) and the JSON-LD `sameAs` links.
 - **Analytics:** `[params.analytics].ga4` holds the Google Analytics 4
   Measurement ID (`G-...`). The Google tag (`gtag.js`) is added to `<head>` on
@@ -157,6 +161,9 @@ Then check the project files that depend on theme files:
   `hugo new content/my-page.md` also works, but the archetype
   (`archetypes/default.md`) sets `draft: true`; remove that line (or set
   `draft: false`) before the page can be deployed.
+- **Calendar file:** `static/hope-community-fellowship-sunday-service.ics` is
+  the weekly Sunday 10 AM calendar file. The home page and What to expect page
+  link to it. Update the file if the time, address, or event details change.
 - **Bible references** are plain text. The site does not use Bible popup
   scripts (RefTagger and instant.page were removed).
 

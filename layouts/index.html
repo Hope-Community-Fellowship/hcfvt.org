@@ -17,6 +17,7 @@
 						<header class="major">
 							<h2>{{ .Params.Services.title }}</h2><a name="services"></a>
 							<p>{{ .Params.Services.text | markdownify }}</p>
+							<p class="calendar-action">{{ partial "calendar-link" . }}</p>
 						</header>
 						<div class="map-panel">
 							<a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491">

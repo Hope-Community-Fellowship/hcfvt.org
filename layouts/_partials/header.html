@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 {{ with site.Params.languageCode }}<html lang="{{ . }}">{{ end }}
 	<head>
-		<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Params.title }}</title>
+		<title>{{ if .IsHome }}{{ site.Params.title }}{{ with site.Params.homeTitle }} | {{ . }}{{ end }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Params.title }}{{ end }}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		{{- with site.Params.analytics.ga4 }}
@@ -18,7 +18,9 @@
 		<meta name="theme-color" content="#1E4D3B" />
 		{{- $desc := .Description | default site.Params.subtitle -}}
 		{{- $shareTitle := site.Params.title -}}
-		{{- if and .Title (ne .Title site.Params.title) -}}{{ $shareTitle = printf "%s | %s" .Title site.Params.title }}{{- end -}}
+		{{- if .IsHome -}}
+			{{- with site.Params.homeTitle }}{{ $shareTitle = printf "%s | %s" site.Params.title . }}{{ end -}}
+		{{- else if and .Title (ne .Title site.Params.title) -}}{{ $shareTitle = printf "%s | %s" .Title site.Params.title }}{{- end -}}
 		{{- $shareImage := "img/share.jpg" | absURL -}}
 		<meta name="description" content="{{ $desc }}" />
 		{{ with site.Params.Author.name }}<meta name="author" content="{{ . }}" />{{ end }}

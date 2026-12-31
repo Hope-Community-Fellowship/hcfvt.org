@@ -6,7 +6,15 @@
         <span class="footer-brand-text">{{ site.Params.title }}</span>
       </a>
       {{ with site.Params.subtitle }}<p class="footer-tagline">{{ . }}</p>{{ end }}
-      {{ with site.Params.footer.meeting }}<p class="footer-info">{{ . }}</p>{{ end }}
+      {{ $meeting := site.Params.footer.meeting }}
+      {{ $directions := site.Params.footer.directions }}
+      {{ with $meeting }}<p class="footer-info">{{ if $directions }}<a href="{{ $directions }}">{{ $meeting }}</a>{{ else }}{{ $meeting }}{{ end }}</p>{{ end }}
+      {{ if or site.Params.contact.phone site.Params.contact.mail }}
+      <div class="footer-contact">
+        {{ with site.Params.contact.phone }}<a href="tel:+1{{ replaceRE "[^0-9]" "" . }}"><i class="fa-solid fa-phone" aria-hidden="true"></i>{{ . }}</a>{{ end }}
+        {{ with site.Params.contact.mail }}<a href="mailto:{{ . }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ . }}</a>{{ end }}
+      </div>
+      {{ end }}
       <ul class="icons">
         {{ range .Site.Params.links }}
         {{ $pack := or .icon_pack "fa" }}
