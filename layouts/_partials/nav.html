@@ -4,7 +4,7 @@
   <div id="page-wrapper">
     <header id="header"{{ if .IsHome }} class="alt"{{ end }}>
       <h1>
-        <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.title }}">
+        <a class="brand" href="{{ site.Home.RelPermalink }}">
           <span class="brand-mark" aria-hidden="true">H</span>
           <span class="brand-text">
             <span class="brand-name">Hope</span>
@@ -20,7 +20,7 @@
             {{ if .HasChildren }}
                 {{ $target := strings.TrimSuffix "/" (.URL | relURL) }}
                 <li{{ if eq $target $current }} class="active"{{ end }}>
-                    <a href="{{ .URL | relURL }}"><i class="fas fa-angle-down"></i>
+                    <a href="{{ .URL | relURL }}"><i class="fas fa-angle-down" aria-hidden="true"></i>
                         {{ .Name }}
                     </a>
                     <ul>

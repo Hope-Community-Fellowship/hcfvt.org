@@ -11,7 +11,7 @@
         {{ range .Site.Params.links }}
         {{ $pack := or .icon_pack "fa" }}
           <li>
-            <a href="{{ .link | safeURL }}" target="_blank" rel="noopener" aria-label="{{ .service }}"><i class="icon {{ $pack }} {{ .icon }}"><span class="label">{{ .service }}</span></i></a>
+            <a href="{{ .link | safeURL }}" target="_blank" rel="noopener" aria-label="{{ .service }}"><i class="icon {{ $pack }} {{ .icon }}" aria-hidden="true"><span class="label">{{ .service }}</span></i></a>
           </li>
         {{ end }} {{/* range */}}
       </ul>

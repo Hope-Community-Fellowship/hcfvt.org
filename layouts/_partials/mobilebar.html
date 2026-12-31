@@ -1,12 +1,14 @@
 <!-- Mobile top bar (shown at 840px and below). It sits outside #page-wrapper
      so the slide-out menu does not move it. -->
-<div id="mobile-bar">
-  <a class="mobile-brand" href="{{ site.Home.RelPermalink }}">
-    <span class="brand-mark" aria-hidden="true">H</span>
-    <span class="mobile-brand-text">{{ site.Params.title }}</span>
-  </a>
-  <a class="mobile-toggle" href="#navPanel" aria-label="Menu" aria-controls="navPanel" aria-expanded="false"><span aria-hidden="true"></span></a>
-</div>
+<header id="mobile-bar">
+  <h1>
+    <a class="mobile-brand" href="{{ site.Home.RelPermalink }}">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="mobile-brand-text">{{ site.Params.title }}</span>
+    </a>
+  </h1>
+  <button type="button" class="mobile-toggle" aria-label="Menu" aria-controls="navPanel" aria-expanded="false"><span aria-hidden="true"></span></button>
+</header>
 <script>
 (function () {
   var bar = document.getElementById('mobile-bar');

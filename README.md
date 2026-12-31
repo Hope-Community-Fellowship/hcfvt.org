@@ -81,10 +81,10 @@ Hugo picks a file in `layouts/` before the same file in the theme:
 - `layouts/robots.txt` - allows crawlers and points to `sitemap.xml`.
 - `layouts/_partials/header.html` - `<head>`: title, description, canonical
   link, Open Graph/Twitter tags, favicon, the Google tag (when configured), and
-  a small `Church` JSON-LD block (name, address, Sunday time, phone, site URL,
-  social links). It strips the theme CSS's Google Fonts and Font Awesome
-  `@import` lines, builds the minified theme CSS with Hugo Pipes, and loads
-  `params.customCSS` (`css/icons.css`, then `css/site.css`).
+  a small `Church` JSON-LD block (name, address, share image, Sunday time,
+  phone, site URL, social links). It strips the theme CSS's Google Fonts and
+  Font Awesome `@import` lines, builds the minified theme CSS with Hugo Pipes,
+  and loads `params.customCSS` (`css/icons.css`, then `css/site.css`).
 - `layouts/_partials/nav.html` - opens `<body>`, outputs the skip link,
   `#page-wrapper`, brand, and desktop menu. Marks the current page with
   `.active` and `aria-current="page"`.

@@ -37,8 +37,8 @@
 								{{ range $index, $key := $tiles}}
 									<section>
 										{{ if $key.url }}<a href="{{ $key.url | absURL }}"><div>{{ end }}
-											<span class="icon major {{ $key.icon_pack }} {{ $key.icon }} accent{{- $key.accent -}}"></span>
-											<h3>{{ $key.title }}</h3>
+											<span class="icon major {{ $key.icon_pack }} {{ $key.icon }} accent{{- $key.accent -}}" aria-hidden="true"></span>
+											<h2>{{ $key.title }}</h2>
 											<p>{{ $key.text | markdownify }}</p>
 										{{ if $key.url }}</div></a>{{ end }}
 									</section>
@@ -60,7 +60,7 @@
 								<div class="col-6 col-12-narrower">
 									<section class="box special">
 										<span class="image featured">{{ partial "picture" (dict "path" $key.image "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 840px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), (max-width: 1168px) calc((100vw - 48px) * 0.51), 572px") }}</span>
-										<h3>{{ $key.title }}</h3>
+										<h2>{{ $key.title }}</h2>
 										<p>{{ $key.text | markdownify }}</p>
 										{{ if $key.button_text }}
 											<ul class="actions special">
