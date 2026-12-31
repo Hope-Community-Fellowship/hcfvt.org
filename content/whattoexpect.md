@@ -13,7 +13,29 @@ We start with worship in song. The music is a mix of contemporary hymns and mode
 
 After music we move on to a message from Pastor Jeff Kauffman.
 
-Children's ministry is offered during the Sunday service. If you have questions about children's ministry check-in or parking, contact Pastor Jeff Kauffman at [(802) 349-9380](tel:+18023499380) or [hcfpastor@yahoo.com](mailto:hcfpastor@yahoo.com).
+## Children's ministry
+
+Children's ministry is offered during the Sunday service for children from birth through age 12. Children stay with their parents for worship, then go to their class. Check in at the classroom door. Parents may stay or leave their children in class.
+
+If you have questions about children's ministry check-in or parking, contact Pastor Jeff Kauffman at [(802) 349-9380](tel:+18023499380) or [hcfpastor@yahoo.com](mailto:hcfpastor@yahoo.com).
+
+## Visitor FAQ
+
+### How long is the Sunday service?
+
+The Sunday service lasts about 75 minutes.
+
+### What should I wear?
+
+Come as you are. Casual is fine.
+
+### Where do I park?
+
+Parking is free in the Community Center lot.
+
+### Is the entrance accessible?
+
+The entrance and the meeting room are step-free.
 
 ## Men's Meeting
 
