@@ -11,7 +11,7 @@
 					</header>
 					<div class="box">
 						{{ with .Params.images }}
-							<span class="image featured">{{ partial "picture" (dict "path" (index . 0) "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 840px) calc(100vw - 40px), (max-width: 948px) calc(100vw - 48px), 900px") }}</span>
+							<span class="image featured">{{ partial "picture" (dict "path" (index . 0) "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 948px) calc(100vw - 48px), 900px") }}</span>
 						{{ end }}
 						<div class="page-content">{{ .Content }}</div>
 						{{ if or .Params.tags .Params.date }}

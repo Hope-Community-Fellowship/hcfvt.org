@@ -88,7 +88,7 @@ Hugo picks a file in `layouts/` before the same file in the theme:
 - `layouts/_partials/nav.html` - opens `<body>`, outputs the skip link,
   `#page-wrapper`, brand, and desktop menu. Marks the current page with
   `.active` and `aria-current="page"`.
-- `layouts/_partials/mobilebar.html` - fixed top bar at 840 px and below, and
+- `layouts/_partials/mobilebar.html` - fixed top bar at 900 px and below, and
   the slide-out `#navPanel` menu. Inline JavaScript builds the panel from the
   desktop menu links and handles focus, `inert`, `aria-expanded`, Escape,
   outside clicks, and swipe. It moves itself right after the skip link.

@@ -60,7 +60,7 @@
 							{{ range $index, $key := $tiles }}
 								<div class="col-6 col-12-narrower">
 									<section class="box special">
-										<span class="image featured">{{ partial "picture" (dict "path" $key.image "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 840px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), (max-width: 1168px) calc((100vw - 48px) * 0.51), 572px") }}</span>
+										<span class="image featured">{{ partial "picture" (dict "path" $key.image "alt" "" "sizes" "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1168px) calc((100vw - 48px) * 0.51), 572px") }}</span>
 										<h2>{{ $key.title }}</h2>
 										<p>{{ $key.text | markdownify }}</p>
 										{{ if $key.button_text }}

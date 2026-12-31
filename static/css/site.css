@@ -1450,8 +1450,10 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
    Responsive: tablet and narrow desktop
    -------------------------------------------------------------------------- */
 
-@media screen and (max-width: 1080px) {
-  #header {
+@media screen and (max-width: 1120px) {
+  #header,
+  #header.alt,
+  #header.alt.reveal {
     gap: 12px;
     padding: 0 20px;
   }
@@ -1479,7 +1481,8 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   }
 
   #header nav > ul > li.nav-cta a,
-  #header nav > ul > li.nav-cta a:not(.button) {
+  #header nav > ul > li.nav-cta a:not(.button),
+  #header.alt nav > ul > li.nav-cta a:not(.button) {
     padding: 10px 14px;
   }
 }
@@ -1556,10 +1559,10 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Mobile navigation (840px and below)
+   Mobile navigation (900px and below)
    -------------------------------------------------------------------------- */
 
-@media screen and (max-width: 840px) {
+@media screen and (max-width: 900px) {
   #header,
   #header.alt,
   #header.alt.reveal {
@@ -1570,9 +1573,22 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
     display: none !important;
   }
 
+  /* The theme only builds the slide-out panel at 840px and below. Keep the
+     full panel layout here so it also works from 841px to 900px. */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   #page-wrapper,
   body.landing #page-wrapper {
     padding-top: 64px;
+    backface-visibility: hidden;
+    transition: transform 0.5s ease;
+  }
+
+  body.navPanel-visible #page-wrapper {
+    transform: translateX(275px);
   }
 
   #main-content {
@@ -1690,6 +1706,16 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   }
 
   #navPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10002;
+    display: block;
+    width: 275px;
+    height: 100%;
+    overflow-y: auto;
+    backface-visibility: hidden;
+    transform: translateX(-275px);
     visibility: hidden;
     padding: 14px 0;
     background: var(--cream);
@@ -1699,6 +1725,7 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   }
 
   body.navPanel-visible #navPanel {
+    transform: translateX(0);
     visibility: visible;
     transition: transform 0.5s ease, visibility 0s linear 0s;
   }
@@ -1725,6 +1752,7 @@ body.page-whattoexpect .page-content a[href^="mailto:"]:hover {
   }
 
   #navPanel .link {
+    display: block;
     height: 50px;
     margin: 2px 12px;
     padding: 0 22px;

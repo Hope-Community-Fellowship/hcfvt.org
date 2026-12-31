@@ -49,19 +49,24 @@ enableRobotsTXT = true
     weight = 4
 
   [[menu.main]]
+    name = "About Us"
+    url = "/about"
+    weight = 5
+
+  [[menu.main]]
     name = "Giving"
     url = "/giving"
-    weight = 5
+    weight = 6
 
   [[menu.main]]
     name = "Contact Us"
     url = "/contact"
-    weight = 6
+    weight = 7
 
   [[menu.main]]
     name = "Mission Statement"
     url = "/missionstatement"
-    weight = 7
+    weight = 8
 
 # Parameters for the whole site
 [params]
