@@ -77,6 +77,19 @@ enableRobotsTXT = true
     phone = "(802) 349-9380"
     mail = "hcfpastor@yahoo.com"
 
+  # Structured values for the Church JSON-LD in layouts/_partials/header.html.
+  # Keep in step with [params.footer].meeting.
+  [params.address]
+    street = "121 VT-17"
+    city = "Addison"
+    region = "VT"
+    postal = "05491"
+    country = "US"
+
+  [params.worship]
+    day = "Sunday"
+    time = "10:00"
+
   [params.footer]
     meeting = "Sundays at 10 AM · Addison Community Center, 121 VT-17, Addison, VT"
     copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"

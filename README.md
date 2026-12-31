@@ -79,9 +79,11 @@ Hugo picks a file in `layouts/` before the same file in the theme:
   subpath such as the old GitHub Pages URL.
 - `layouts/robots.txt` - allows crawlers and points to `sitemap.xml`.
 - `layouts/_partials/header.html` - `<head>`: title, description, canonical
-  link, Open Graph/Twitter tags, favicon. It strips the theme CSS's Google Fonts
-  and Font Awesome `@import` lines, builds the minified theme CSS with Hugo
-  Pipes, and loads `params.customCSS` (`css/icons.css`, then `css/site.css`).
+  link, Open Graph/Twitter tags, favicon, and a small `Church` JSON-LD block
+  (name, address, Sunday time, phone, site URL, social links). It strips the
+  theme CSS's Google Fonts and Font Awesome `@import` lines, builds the
+  minified theme CSS with Hugo Pipes, and loads `params.customCSS`
+  (`css/icons.css`, then `css/site.css`).
 - `layouts/_partials/nav.html` - opens `<body>`, outputs the skip link,
   `#page-wrapper`, brand, and desktop menu. Marks the current page with
   `.active` and `aria-current="page"`.
@@ -139,10 +141,12 @@ Then check the project files that depend on theme files:
 - **Home page:** `content/_index.md` holds the banner buttons, "Church on
   Sunday" text, four feature icons, feature image, and call to action.
 - **Menu:** `[[menu.main]]` entries in `config.toml` (`name`, `url`, `weight`).
-- **Church info:** `[params.contact]` holds phone and email.
-  `[params.footer].meeting` is the time and address line shown on every page;
+- **Church info:** `[params.contact]` holds phone and email. `[params.address]`
+  (street, city, region, postal, country) and `[params.worship]` (day, time)
+  feed the `Church` JSON-LD in `header.html`. `[params.footer].meeting` is the
+  time and address line shown on every page; keep it in step with those.
   `[params.footer].copyright` is the copyright line. `[[params.links]]` holds
-  footer social links (only Facebook now).
+  footer social links (only Facebook now) and the JSON-LD `sameAs` links.
 - **Add a page:** create `content/my-page.md` with `title`, `description`, and
   body text, then add it to `[menu]` in `config.toml` if it should appear in
   the menu. Page URLs come from the file name, for example `/goodnews/`.

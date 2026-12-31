@@ -28,6 +28,36 @@
     	{{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 		{{- end -}}
 		{{ hugo.Generator }}
+		{{- $churchPhone := printf "+1%s" (replaceRE "[^0-9]" "" site.Params.contact.phone) -}}
+		{{- $sameAs := slice -}}
+		{{- range site.Params.links -}}
+			{{- with .link -}}
+				{{- $sameAs = $sameAs | append (replaceRE "^//" "https://" .) -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $church := dict
+			"@context" "https://schema.org"
+			"@type" "Church"
+			"@id" (printf "%s#church" site.Home.Permalink)
+			"name" site.Params.title
+			"url" site.Home.Permalink
+			"telephone" $churchPhone
+			"address" (dict
+				"@type" "PostalAddress"
+				"streetAddress" site.Params.address.street
+				"addressLocality" site.Params.address.city
+				"addressRegion" site.Params.address.region
+				"postalCode" site.Params.address.postal
+				"addressCountry" site.Params.address.country)
+			"openingHoursSpecification" (dict
+				"@type" "OpeningHoursSpecification"
+				"dayOfWeek" (printf "https://schema.org/%s" site.Params.worship.day)
+				"opens" site.Params.worship.time)
+			"sameAs" $sameAs
+		-}}
+		<script type="application/ld+json">
+		{{ $church | jsonify | safeJS }}
+		</script>
 		{{- with site.Params.Favicon.sml}}<link rel="shortcut icon" href="{{ . }}" sizes="16x16"/>{{ end -}}
 		{{- with site.Params.Favicon.med}}<link rel="shortcut icon" href="{{ . }}" sizes="32x32"/>{{ end -}}
 		{{- with site.Params.Favicon.lge}}<link rel="shortcut icon" href="{{ . }}" sizes="96x96"/>{{ end -}}
