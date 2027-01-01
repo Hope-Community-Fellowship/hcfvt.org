@@ -272,7 +272,8 @@ The site is served at `https://hcfvt.org/` (apex domain). `www.hcfvt.org` and
 the GitHub Pages URL
 (`https://hope-community-fellowship.github.io/hcfvt.org/`)
 redirect to it. The repository is named `hcfvt.org`, which matches the site
-address.
+address. Because the site uses a custom domain, a later repository rename will
+not change the live address; only the GitHub Pages URL changes.
 
 `config.toml` sets `baseURL` to `https://hcfvt.org/`, and every page has
 `<link rel="canonical">` and `og:url` set to `.Permalink`. The workflow
