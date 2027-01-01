@@ -24,8 +24,8 @@ This README is for developers and maintainers.
 ## Quick start
 
 ```bash
-git clone --recurse-submodules https://github.com/Hope-Community-Fellowship/hopecommunityfellowship.org.git
-cd hopecommunityfellowship.org
+git clone --recurse-submodules https://github.com/Hope-Community-Fellowship/hcfvt.org.git
+cd hcfvt.org
 hugo server --baseURL http://localhost:1313/
 ```
 
@@ -270,9 +270,9 @@ are subset copies in `static/fonts/fa-solid-subset.woff2` and
 
 The site is served at `https://hcfvt.org/` (apex domain). `www.hcfvt.org` and
 the GitHub Pages URL
-(`https://hope-community-fellowship.github.io/hopecommunityfellowship.org/`)
-redirect to it. The repository name is still `hopecommunityfellowship.org`;
-only the public address changed.
+(`https://hope-community-fellowship.github.io/hcfvt.org/`)
+redirect to it. The repository is named `hcfvt.org`, which matches the site
+address.
 
 `config.toml` sets `baseURL` to `https://hcfvt.org/`, and every page has
 `<link rel="canonical">` and `og:url` set to `.Permalink`. The workflow
