@@ -65,7 +65,8 @@
 			"openingHoursSpecification" (dict
 				"@type" "OpeningHoursSpecification"
 				"dayOfWeek" (printf "https://schema.org/%s" site.Params.worship.day)
-				"opens" site.Params.worship.time)
+				"opens" site.Params.worship.time
+				"closes" site.Params.worship.endTime)
 			"sameAs" $sameAs
 		-}}
 		<script type="application/ld+json">

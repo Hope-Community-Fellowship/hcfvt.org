@@ -101,6 +101,7 @@ enableRobotsTXT = true
   [params.worship]
     day = "Sunday"
     time = "10:00"
+    endTime = "11:15"
 
   # Google Analytics 4 Measurement ID. Leave empty to load no Google tag.
   [params.analytics]
