@@ -8,13 +8,13 @@ description = "Hope Community Fellowship meets Sundays at 10AM at the Addison Co
       type = "primary"
 
   [[banner.button]]
-      url = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491"
+      url = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT+Route+17W,+Addison,+VT+05491"
       text = "Directions"
 
 #Details for the box below the banner
 [services]
   title = "Church on Sunday"
-  text = "We meet at 10AM at [Addison Community Center, 121 VT-17, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491)."
+  text = "We meet at 10AM at [Addison Community Center, 121 VT Route 17W, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT+Route+17W,+Addison,+VT+05491)."
   map_location = "Addison Community Center"
 
 [feature_icons]

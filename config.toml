@@ -73,7 +73,7 @@ enableRobotsTXT = true
   title = "Hope Community Fellowship"
   # Added after the site name in the home page browser and share title.
   homeTitle = "Church in Addison, Vermont"
-  subtitle = "Holding forth the faith that is founded in the facts."
+  subtitle = "What are you doing Sunday? You belong here."
   Author.name = "David McClellan"
   keywords = ["Hope Community Fellowship", "Addison", "Vermont", "church", "Bible"]
   languageCode = "en-US" # For accessibility this needs to be set. You can find all language codes at https://www.w3schools.com/tags/ref_language_codes.asp
@@ -87,12 +87,12 @@ enableRobotsTXT = true
 
   [params.contact]
     phone = "(802) 349-9380"
-    mail = "hcfpastor@yahoo.com"
+    mail = "hcfpastor@gmail.com"
 
   # Structured values for the Church JSON-LD in layouts/_partials/header.html.
   # Keep in step with [params.footer].meeting.
   [params.address]
-    street = "121 VT-17"
+    street = "121 VT Route 17W"
     city = "Addison"
     region = "VT"
     postal = "05491"
@@ -107,8 +107,8 @@ enableRobotsTXT = true
     ga4 = "G-LZHHVRK3CP"
 
   [params.footer]
-    meeting = "Sundays at 10 AM · Addison Community Center, 121 VT-17, Addison, VT"
-    directions = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491"
+    meeting = "Sundays at 10 AM · Addison Community Center, 121 VT Route 17W, Addison, VT"
+    directions = "https://www.google.com/maps/dir/?api=1&destination=Addison+Community+Center,+121+VT+Route+17W,+Addison,+VT+05491"
     copyright = ["Copyright 2026 Hope Community Fellowship - All Rights Reserved"
                 ]
 

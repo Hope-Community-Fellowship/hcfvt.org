@@ -5,7 +5,7 @@ description: "Give to Hope Community Fellowship in person on Sunday or by mail a
 
 ## Give in person
 
-Give in person on Sunday morning at 10AM. We meet at [Addison Community Center, 121 VT-17, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT-17,+Addison,+VT+05491).
+Give in person on Sunday morning at 10AM. We meet at [Addison Community Center, 121 VT Route 17W, Addison, VT 05491](https://www.google.com/maps?q=Addison+Community+Center,+121+VT+Route+17W,+Addison,+VT+05491).
 
 ## Give by mail
 

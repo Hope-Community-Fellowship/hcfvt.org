@@ -30,7 +30,7 @@ DTSTART;TZID=America/New_York:20270103T100000
 DTEND;TZID=America/New_York:20270103T110000
 RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Sunday Service at Hope Community Fellowship
-LOCATION:Addison Community Center\, 121 VT-17\, Addison\, VT 05491
+LOCATION:Addison Community Center\, 121 VT Route 17W\, Addison\, VT 05491
 DESCRIPTION:Worship in song and a Bible message from Pastor Jeff Kauffman.
   All are welcome. More info: https://hcfvt.org/whattoexpect/
 URL:https://hcfvt.org/whattoexpect/

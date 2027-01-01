@@ -25,4 +25,4 @@ Finally, CONFESS Jesus as your Savior.  Romans 10:9 says
 Having realized your sinfulness, placed your faith in Christ, you enter into a relationship with Jesus that will impact every area of your life as you grow with Him.
 
 If we can help you in making this important decision, or answer questions, please call [(802) 349-9380](tel:+18023499380),
-or email us at [hcfpastor@yahoo.com](mailto:hcfpastor@yahoo.com)
+or email us at [hcfpastor@gmail.com](mailto:hcfpastor@gmail.com)
