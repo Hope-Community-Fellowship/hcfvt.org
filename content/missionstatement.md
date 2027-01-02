@@ -15,4 +15,4 @@ We believe this is accomplished through literal Bible interpretation, and obedie
 
 > Him we proclaim, admonishing every man and teaching every man with all wisdom, so that we may present every man complete in Christ. (Colossians 1:28 LSB)
 
-*Scripture quotations taken from the (LSB®) Legacy Standard Bible®, Copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing Inc. [LSBible.org](https://lsbible.org/) and [316publishing.com](https://316publishing.com/).*
+{{< scripture-notice >}}

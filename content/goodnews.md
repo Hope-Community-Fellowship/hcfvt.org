@@ -27,4 +27,4 @@ Having realized your sinfulness, placed your faith in Christ, you enter into a r
 If we can help you in making this important decision, or answer questions, please call [(802) 349-9380](tel:+18023499380),
 or email us at [hcfpastor@gmail.com](mailto:hcfpastor@gmail.com)
 
-*Scripture quotations taken from the (LSB®) Legacy Standard Bible®, Copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing Inc. [LSBible.org](https://lsbible.org/) and [316publishing.com](https://316publishing.com/).*
+{{< scripture-notice >}}

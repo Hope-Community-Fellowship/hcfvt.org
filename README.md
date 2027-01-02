@@ -167,12 +167,13 @@ Then check the project files that depend on theme files:
   What to expect page link to it. Update the file if the time, address, or event
   details change, and keep it in step with `[params.worship]`.
 - **Bible verses:** quoted verses use the Legacy Standard Bible (LSB). The
-  quoted words are plain text in `content/*.md`. The theme's `bible_version`
+  quoted words are plain text in `content/*.md`; the theme's `bible_version`
   setting only controls Bible popup scripts, which this site does not load, so
-  it cannot change the quoted text. Pages that quote the LSB include the full
-  LSB copyright notice with a link to LSBible.org (Good News and Mission
-  Statement). Update the quoted text, labels, and notice if the translation
-  changes.
+  it cannot change the quoted text. Pages that quote the LSB end with the
+  `scripture-notice` shortcode (`layouts/_shortcodes/scripture-notice.html`),
+  which renders the required LSB copyright notice with links to LSBible.org
+  and 316publishing.com. Update the quoted text, labels, and notice if the
+  translation changes.
 
 ## Images
 
