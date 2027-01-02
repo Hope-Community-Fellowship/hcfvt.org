@@ -166,8 +166,13 @@ Then check the project files that depend on theme files:
   the weekly Sunday service calendar file (10:00 to 11:15 AM). The home page and
   What to expect page link to it. Update the file if the time, address, or event
   details change, and keep it in step with `[params.worship]`.
-- **Bible references** are plain text. The site does not use Bible popup
-  scripts (RefTagger and instant.page were removed).
+- **Bible verses:** quoted verses use the Legacy Standard Bible (LSB). The
+  quoted words are plain text in `content/*.md`. The theme's `bible_version`
+  setting only controls Bible popup scripts, which this site does not load, so
+  it cannot change the quoted text. Pages that quote the LSB include the full
+  LSB copyright notice with a link to LSBible.org (Good News and Mission
+  Statement). Update the quoted text, labels, and notice if the translation
+  changes.
 
 ## Images
 

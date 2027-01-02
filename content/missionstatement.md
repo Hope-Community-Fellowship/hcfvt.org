@@ -13,4 +13,6 @@ images: [img/globe_optimized.jpg]
 
 We believe this is accomplished through literal Bible interpretation, and obedience to the Word of God.
 
-> We, for our part, proclaim him, we warn, confront, and teach everyone in all wisdom; so that we may present everyone as having reached the goal, united with the Messiah.  (Colossians 1:28  Complete Jewish Bible)
+> Him we proclaim, admonishing every man and teaching every man with all wisdom, so that we may present every man complete in Christ. (Colossians 1:28 LSB)
+
+*Scripture quotations taken from the (LSB®) Legacy Standard Bible®, Copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing Inc. [LSBible.org](https://lsbible.org/) and [316publishing.com](https://316publishing.com/).*
